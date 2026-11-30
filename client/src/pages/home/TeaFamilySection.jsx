@@ -219,14 +219,14 @@ function TeaProductCard({ product, index }) {
 
         {/* Quick view trigger + popup */}
         <div
-          className="relative z-50 mt-3 px-4 py-1.5 text-center  border border-red  rounded-full cursor-pointer"
+          className="relative z-50 mt-3 px-4 py-1 text-center  border border-red  rounded-full cursor-pointer"
           onMouseEnter={() => setIsQuickViewOpen(true)}
           onMouseLeave={() => setIsQuickViewOpen(false)}
         >
           <button
             type="button"
             onClick={() => setIsQuickViewOpen((previous) => !previous)}
-            className="relative z-20 inline-flex items-center justify-center gap-1 text-xs  text-red font-bold transition-all duration-200 hover:gap-2 cursor-pointer"
+            className="relative z-20 inline-flex items-center justify-center gap-1 text-xs  text-red font-light transition-all duration-200 hover:gap-2 cursor-pointer "
           >
             Hover {product.name}
             <ArrowRight size={14} />
@@ -524,7 +524,7 @@ export default function TeaFamilySection({
                   delay: 0.15,
                 },
               }}
-              className="relative z-10 flex h-52 w-52 shrink-0 flex-col items-center"
+              className="relative z-10 flex h-52 md:h-72 w-52 md:w-72 shrink-0 flex-col items-center"
             >
               <motion.img
                 src={raani}
@@ -562,9 +562,6 @@ export default function TeaFamilySection({
               transition={{ duration: 0.65, delay: 0.3 }}
               className="relative max-w-2xl rounded-[2rem] border border-[#DCCFE8] bg-[#F8F4FB] px-6 py-7 shadow-[0_12px_35px_rgba(64,52,77,0.05)] sm:px-10 sm:py-9"
             >
-              {/* Speech bubble pointer */}
-              <div className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-[#DCCFE8] bg-[#F8F4FB] sm:-left-2 sm:top-1/2 sm:-translate-y-1/2 sm:rotate-[-45deg]" />
-
               <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#987BB2]">
                 Oh, hello there!
               </p>

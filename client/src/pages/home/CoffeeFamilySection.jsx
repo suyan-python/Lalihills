@@ -201,14 +201,14 @@ function CoffeeProductCard({ product, index }) {
           )}
 
           <div
-            className="relative  mt-3 px-4 py-1.5 text-center border border-red rounded-full cursor-pointer"
+            className="relative  mt-3 px-4 py-1 text-center border border-red rounded-full cursor-pointer"
             onMouseEnter={() => setIsQuickViewOpen(true)}
             onMouseLeave={() => setIsQuickViewOpen(false)}
           >
             <button
               type="button"
               onClick={() => setIsQuickViewOpen((previous) => !previous)}
-              className="relative inline-flex items-center justify-center gap-1 text-xs text-red transition-all duration-200 hover:gap-2 cursor-pointer"
+              className="relative inline-flex items-center justify-center gap-1 text-xs text-red transition-all duration-200 hover:gap-2 cursor-pointer font-light"
             >
               Hover {product.name}
               <ArrowRight size={14} />
@@ -461,7 +461,7 @@ export default function CoffeeFamilySection({
                   delay: 0.15,
                 },
               }}
-              className="relative z-10 h-72 w-7h-72 shrink-0 "
+              className="relative z-10 h-52 w-52 md:h-72 md:w-72 shrink-0 "
             >
               {/* Floating character */}
               <motion.img

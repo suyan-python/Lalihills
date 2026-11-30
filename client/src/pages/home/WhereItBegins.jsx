@@ -21,13 +21,20 @@ const WhereItBegins = () => {
           transition={{ duration: 0.7 }}
           className="mb-16 flex justify-center text-center sm:mb-20"
         >
-          <div className="flex max-w-3xl flex-col items-center gap-5 sm:flex-row sm:gap-7">
+          <div className="flex max-w-5xl flex-col items-center gap-5 sm:flex-row sm:gap-7 ">
             {/* Character + Name */}
             <div className="flex shrink-0 flex-col items-center">
               <motion.img
                 src={jhakri}
                 alt={jhakriCharacter?.name || "Jhakri"}
-                className="h-28 w-24 object-contain sm:h-52 sm:w-42"
+                className="h-52 w-52 object-contain md:h-72 md:w-72"
+                relative
+                z-10
+                h-52
+                w-52
+                md:h-72
+                md:w-72
+                shrink-0
                 animate={{ y: [0, -7, 0], rotate: [0, 2, 0] }}
                 transition={{
                   duration: 4,
@@ -51,22 +58,6 @@ const WhereItBegins = () => {
                 </span>
                 "
               </h2>
-
-              {/* Speech bubble tail */}
-              <span
-                className="
-    absolute -top-2 left-1/2
-    h-4 w-4 -translate-x-1/2 rotate-45
-    border-l border-t border-[#D7C8E4]
-    bg-[#F8F4FB]
-
-    sm:left-0 sm:top-1/2
-    sm:-translate-x-1/2 sm:-translate-y-1/2
-    sm:rotate-[-45deg]
-    sm:border-l sm:border-b
-    sm:border-t-0 sm:border-r-0
-  "
-              />
             </div>
           </div>
         </motion.div>

@@ -83,8 +83,8 @@ export default function NewsLetter() {
               </div>
 
               <motion.img
-                src={newsletterCharacters[0]?.characterImage}
-                alt={newsletterCharacters[0]?.name || "Laali Hills character"}
+                src={newsletterCharacters[1]?.characterImage}
+                alt={newsletterCharacters[1]?.name || "Laali Hills character"}
                 className="h-36 w-full max-w-[170px] object-contain drop-shadow-[0_8px_12px_rgba(64,52,77,0.12)] sm:h-48 lg:h-56"
                 animate={{ y: [0, -7, 0], rotate: [0, 2, 0] }}
                 transition={{
@@ -95,7 +95,7 @@ export default function NewsLetter() {
               />
 
               <span className="mt-2 rounded-full border border-[#D7C8E4] bg-[#F8F4FB]/80 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#795A9C]">
-                {newsletterCharacters[0]?.name}
+                {newsletterCharacters[1]?.name}
               </span>
             </motion.div>
 
@@ -176,8 +176,8 @@ export default function NewsLetter() {
               </div>
 
               <motion.img
-                src={newsletterCharacters[1]?.characterImage}
-                alt={newsletterCharacters[1]?.name || "Laali Hills character"}
+                src={newsletterCharacters[0]?.characterImage}
+                alt={newsletterCharacters[0]?.name || "Laali Hills character"}
                 className="h-36 w-full max-w-[170px] object-contain drop-shadow-[0_8px_12px_rgba(64,52,77,0.12)] sm:h-48 lg:h-56"
                 animate={{ y: [0, -6, 0], rotate: [0, -2, 0] }}
                 transition={{
@@ -188,7 +188,7 @@ export default function NewsLetter() {
               />
 
               <span className="mt-2 rounded-full border border-[#D7C8E4] bg-[#F8F4FB]/80 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#795A9C]">
-                {newsletterCharacters[1]?.name}
+                {newsletterCharacters[0]?.name}
               </span>
             </motion.div>
           </div>

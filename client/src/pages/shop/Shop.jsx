@@ -257,7 +257,7 @@ const CollectionHero = ({ collection, products = [], type }) => {
           className={`absolute inset-0  ${
             collectionKey === "gifts"
               ? "bg-red/45"
-              : "bg-[#604B76]/70 backdrop-blur-sm"
+              : "bg-[#604B76]/80 backdrop-blur-sm"
           }`}
         />
 
@@ -458,7 +458,7 @@ const FeaturedProductCard = ({ product }) => {
         <button
           type="button"
           onClick={handleAddToCart}
-          className="mt-3 flex h-7 w-full items-center justify-center gap-2 rounded-full  text-[9px] font-semibold uppercase tracking-[0.02em] text-lightCream transition-all duration-300 bg-red hover:border-deepRed hover:bg-deepRed hover:text-lightCream active:scale-[0.98] dark:border-lightCream/20 dark:text-lightCream dark:hover:border-red dark:hover:bg-red sm:mt-4 sm:h-8 sm:text-[10px] cursor-pointer"
+          className="mt-3 flex h-7 w-full items-center justify-center gap-2 rounded-full  text-[9px] font-semibold uppercase tracking-[0.02em] text-lightCream transition-all duration-300 bg-darkPurple hover:border-deepRed hover:bg-red hover:text-lightCream active:scale-[0.98] dark:border-lightCream/20 dark:text-lightCream dark:hover:border-red dark:hover:bg-red sm:mt-4 sm:h-8 sm:text-[10px] cursor-pointer"
         >
           <AnimatePresence mode="wait" initial={false}>
             {added ? (
