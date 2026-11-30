@@ -126,10 +126,6 @@ const WhereItBegins = () => {
                 </p>
               </div>
             </div>
-
-            <span className="absolute -bottom-7 -right-2 text-[9px] font-bold uppercase tracking-[0.2em] text-[#8C6BAA] sm:-right-5">
-              From Nepal, with care.
-            </span>
           </motion.div>
         </div>
       </div>

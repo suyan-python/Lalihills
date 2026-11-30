@@ -444,9 +444,9 @@ export default function CoffeeFamilySection({
                 opacity: { duration: 0.35 },
                 scale: {
                   type: "spring",
-                  stiffness: 220,
-                  damping: 12,
-                  delay: 0.15,
+                  stiffness: 120,
+                  damping: 22,
+                  delay: 0.25,
                 },
                 y: {
                   type: "spring",

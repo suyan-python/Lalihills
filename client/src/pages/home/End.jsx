@@ -172,7 +172,7 @@ const End = () => {
 
           {/* CUSTOM PATTERN */}
           <div
-            className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.22] mix-blend-screen"
+            className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-[0.52] mix-blend-screen"
             style={{ backgroundImage: `url(${pattern})` }}
           />
 

@@ -151,7 +151,7 @@ const ProductInfoGrid = ({ product }) => {
                     <div className="absolute inset-0 translate-x-1 translate-y-1 bg-ink transition-transform duration-300 group-hover/flavor:translate-x-1.5 group-hover/flavor:translate-y-1.5 rounded-full" />
 
                     {/* Actual box */}
-                    <div className="relative flex items-center gap-1 md:gap-3 border border-ink/15 bg-amber-400 md:px-4 px-2 md:py-3 py-1 transition-transform duration-300 group-hover/flavor:-translate-x-0.5 group-hover/flavor:-translate-y-0.5 rounded-full">
+                    <div className="relative flex items-center gap-1 rounded-full border border-ink/15 bg-lightCream px-2 py-1 transition-transform duration-300 group-hover/flavor:-translate-x-0.5 group-hover/flavor:-translate-y-0.5 md:gap-3 md:px-4 md:py-3">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center  text-ink">
                         <Coffee size={11} strokeWidth={1.2} />
                       </span>

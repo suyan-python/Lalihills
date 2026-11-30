@@ -12,23 +12,31 @@ import background from "../../assets/landscape/img2.png";
 const products = [...coffeeProducts, ...teaProducts];
 const characterPositions = [
   {
-    className: "left-0 top-[17%] sm:left-[12%] sm:top-[30%]",
+    className: "left-0 top-[17%] sm:left-[5%] sm:top-[35%]",
     bubbleSide: "right",
   },
   {
-    className: "left-0 bottom-[13%] sm:left-[8%] sm:bottom-[8%]",
+    className: "left-0 bottom-[13%] sm:left-[5%] sm:bottom-[8%]",
     bubbleSide: "right",
   },
   {
-    className: "right-0 top-[13%] sm:right-[2%] sm:top-[22%]",
+    className: "right-0 top-[17%] sm:right-[5%] sm:top-[35%]",
     bubbleSide: "left",
   },
   {
-    className: "right-0 top-[41%] sm:right-[15%] sm:top-[39%]",
+    className: "left-0 top-[41%] sm:left-[15%] sm:top-[50%]",
+    bubbleSide: "right",
+  },
+  {
+    className: "right-0 bottom-[13%] sm:right-[5%] sm:bottom-[8%]",
     bubbleSide: "left",
   },
   {
-    className: "right-0 bottom-[11%] sm:right-[8%] sm:bottom-[8%]",
+    className: "right-0 bottom-[42%] sm:right-[25%] sm:bottom-[10%]",
+    bubbleSide: "left",
+  },
+  {
+    className: "right-0 bottom-[35%] sm:right-[15%] sm:bottom-[34%]",
     bubbleSide: "left",
   },
 ];
@@ -110,7 +118,7 @@ export default function NewHero() {
                   clearProductSelection();
                 }
               }}
-              className={`pointer-events-auto absolute h-36 w-24 appearance-none border-0 bg-transparent p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2 sm:h-56 sm:w-40 lg:h-72 lg:w-52 ${position.className}`}
+              className={`pointer-events-auto absolute h-32 w-24 appearance-none border-0 bg-transparent p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2 sm:h-48 sm:w-40 lg:h-52 lg:w-52 ${position.className}`}
               style={{ zIndex: isActive ? 20 : 3 }}
               animate={{
                 opacity: isDimmed ? 0.24 : 1,
@@ -121,7 +129,7 @@ export default function NewHero() {
               <motion.img
                 src={product.characterImage}
                 alt=""
-                className="h-full w-full object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.2)]"
+                className="h-full w-full object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.2)] "
                 animate={
                   reduceMotion
                     ? {}

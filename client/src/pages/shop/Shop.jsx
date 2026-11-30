@@ -175,7 +175,7 @@ const Shop = () => {
 
         {/* COLLECTIONS */}
         <section className="relative z-10">
-          <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-12 py-8 md:py-10 sm:px-2 md:px-4 lg:px-6">
+          <div className="grid items-stretch sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-12 py-8 md:py-10 sm:px-2 md:px-4 lg:px-6">
             <CollectionColumn
               collection={collections[0]}
               products={coffeeProducts}
@@ -204,7 +204,7 @@ const Shop = () => {
 
 const CollectionColumn = ({ collection, products = [], type }) => {
   return (
-    <div className="w-full   ">
+    <div className="h-full w-full">
       {/* COLLECTION HERO */}
       <CollectionHero collection={collection} products={products} type={type} />
     </div>
@@ -241,7 +241,7 @@ const CollectionHero = ({ collection, products = [], type }) => {
         initial="rest"
         whileHover="hover"
         whileFocus="hover"
-        className="group relative block aspect-[2/3] w-full overflow-hidden rounded-4xl"
+        className="group relative flex h-full min-h-[42rem] w-full flex-col overflow-hidden rounded-4xl lg:min-h-[48rem]"
       >
         {/* BACKGROUND IMAGE */}
         <motion.img
@@ -254,8 +254,10 @@ const CollectionHero = ({ collection, products = [], type }) => {
 
         {/* ACCENT COLOR OVERLAY */}
         <div
-          className={`absolute inset-0 ${
-            collectionKey === "gifts" ? "bg-red/45" : "bg-[#604B76]"
+          className={`absolute inset-0  ${
+            collectionKey === "gifts"
+              ? "bg-red/45"
+              : "bg-[#604B76]/70 backdrop-blur-sm"
           }`}
         />
 
@@ -307,7 +309,7 @@ const CollectionHero = ({ collection, products = [], type }) => {
         </div>
 
         {/* COLLECTION HEADER */}
-        <div className="relative z-20 flex h-full flex-col px-5 py-5 sm:px-6 sm:py-6 md:px-8 md:py-8">
+        <div className="relative z-20 flex flex-1 flex-col px-5 py-5 sm:px-6 sm:py-6 md:px-8 md:py-8">
           <Link
             to={collection.path}
             className="flex flex-col items-center space-y-2"
@@ -323,7 +325,7 @@ const CollectionHero = ({ collection, products = [], type }) => {
         </div>
 
         {/* FEATURED PRODUCTS */}
-        <div className="absolute inset-x-0 bottom-0 z-20">
+        <div className="relative z-20 mt-auto">
           <FeaturedProducts
             products={products}
             type={type}
@@ -336,7 +338,7 @@ const CollectionHero = ({ collection, products = [], type }) => {
 };
 
 const FeaturedProducts = ({ products = [], type, collection }) => {
-  const featuredProducts = products.slice(0, 2);
+  const featuredProducts = products.slice(0, 4);
 
   return (
     <div className="px-3 pb-3 sm:px-4 sm:pb-4 md:px-5 md:pb-5">

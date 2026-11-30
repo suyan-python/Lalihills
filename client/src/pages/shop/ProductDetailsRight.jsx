@@ -119,9 +119,9 @@ const ProductDetailsRight = ({
               {activeInfo === "Taste" && (
                 <InfoPanel key="Taste" title="Taste">
                   <h1 className="header max-w-lg text-3xl leading-8 text-[#40344D]">
-                    {product.origin}{" "}
+                    {product.origin || product.name}{" "}
                     <span className="italic text-[#795A9C]">
-                      {product.process}
+                      {product.process || product.teaType || product.category}
                     </span>
                   </h1>
                   <p className="mt-4 max-w-lg text-sm leading-7 text-[#766A80]">
@@ -151,27 +151,39 @@ const ProductDetailsRight = ({
                       Know your origin.
                     </h3>
 
-                    {product.info?.origin?.blurb && (
+                    {product.info?.origin?.blurb ? (
                       <p className="mt-5 text-sm leading-7 text-ink/80 dark:text-lightWhite">
                         {product.info.origin.blurb}
+                      </p>
+                    ) : (
+                      <p className="mt-5 text-sm leading-7 text-ink/60 dark:text-lightWhite/70">
+                        Origin details coming soon.
                       </p>
                     )}
 
                     <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-6">
-                      <InfoValue
-                        label="Altitude"
-                        value={product.altitude}
-                        dark
-                      />
-                      <InfoValue label="Process" value={product.process} />
-                      <InfoValue
-                        label="Variety"
-                        value={product.info?.variety?.value}
-                      />
-                      <InfoValue
-                        label="Harvest"
-                        value={product.info?.harvest?.value}
-                      />
+                      {product.altitude && (
+                        <InfoValue
+                          label="Altitude"
+                          value={product.altitude}
+                          dark
+                        />
+                      )}
+                      {product.process && (
+                        <InfoValue label="Process" value={product.process} />
+                      )}
+                      {product.info?.variety?.value && (
+                        <InfoValue
+                          label="Variety"
+                          value={product.info.variety.value}
+                        />
+                      )}
+                      {product.info?.harvest?.value && (
+                        <InfoValue
+                          label="Harvest"
+                          value={product.info.harvest.value}
+                        />
+                      )}
                     </div>
                   </div>
                 </InfoPanel>

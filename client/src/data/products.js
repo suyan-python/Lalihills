@@ -17,6 +17,8 @@ import tea3 from "../assets/products/tea3.jpg";
 
 import raani from "../assets/characters/characters/raani.png";
 import ani from "../assets/characters/characters/ani.png";
+import kala from "../assets/characters/characters/kala.png";
+import vaidya from "../assets/characters/characters/vaidya.png";
 
 import tea4 from "../assets/products/tea4.svg";
 import tea5 from "../assets/products/tea5.svg";
@@ -703,10 +705,10 @@ export const teaProducts = [
     type: "leaves",
 
     eye: "Tea from the Hills",
-    description2: "White & Green Tea",
+    description2: "Oolong Tea",
     shortDescription2:
-      "“Sit a moment. A clear cup, and the day goes quiet.” — Ani",
-    icon: tea1,
+      "“A little patience brings the softest flavours forward.” — Ani",
+    icon: kala,
     background: "bg-[#E9EDFF]",
     text: "text-[#35416A]",
     accent: "#929FE0",
@@ -838,143 +840,197 @@ export const teaProducts = [
     },
   },
 
-  // {
-  //   _id: "himalayan-silver-tips-100-ILAM",
-  //   name: "Himalayan Tips",
-  //   shortName: "Silver Tips – 100g [Loose Leaf]",
-  //   slug: "himalayan-silver-tips-100g",
+  {
+    _id: "himalayan-silver-tips-100-ILAM",
+    name: "Kala",
+    shortName: "Silver Tips – 100g [Loose Leaf]",
+    slug: "himalayan-silver-tips-100g",
 
-  //   frontImage: tea6,
-  //   image: tea3,
-  //   hoverImage: tea3,
-  //   imageColor: "#E0DED0",
+    frontImage: tea6,
+    image: tea3,
+    hoverImage: tea3,
+    imageColor: "#E0DED0",
+    characterImage: kala,
 
-  //   category: "tea",
-  //   type: "leaves",
+    category: "tea",
+    type: "leaves",
 
-  //   teaType: "Silver Tip",
-  //   caffeine: "medium",
-  //   oxidation: 3,
-  //   profile: 5,
+    eye: "Tea from the Hills",
+    description2: "White & Green Tea",
+    shortDescription2:
+      "“Sit a moment. A clear cup, and the day goes quiet.” — Kala",
+    icon: tea1,
+    background: "bg-[#E7E4D9]",
+    text: "text-[#3F4038]",
+    accent: "#A79A77",
+    hillColors: ["#DEDACB", "#C9C1AA", "#AFA486", "#8E846B"],
 
-  //   altitude: "2,000–2,400 m",
-  //   origin: "Ilam, Nepal",
+    teaType: "Oolong",
+    caffeine: "medium",
+    oxidation: 3,
+    profile: 5,
 
-  //   price: 1450,
-  //   sizeOptions: [
-  //     { grams: 50, price: 800 },
-  //     { grams: 100, price: 1450 },
-  //     { grams: 250, price: 3200 },
-  //   ],
+    altitude: "2,000–2,400 m",
+    origin: "Ilam, Nepal",
 
-  //   formOptions: ["Whole-leaf tin", "Tea Bag"],
+    price: 1450,
+    sizeOptions: [
+      { grams: 50, price: 800 },
+      { grams: 100, price: 1450 },
+      { grams: 250, price: 3200 },
+    ],
 
-  //   description:
-  //     "A refined high-altitude tea made from carefully selected young buds and tender leaves. Silver Tips offers a soft floral aroma, delicate sweetness, and a silky, lingering finish.",
+    formOptions: ["Whole-leaf tin", "Tea Bag"],
 
-  //   shortDescription:
-  //     "Silky, floral, and refined — delicate high-altitude tea from Nepal.",
+    description:
+      "A refined high-altitude tea made from carefully selected young buds and tender leaves. Silver Tips offers a soft floral aroma, delicate sweetness, and a silky, lingering finish.",
 
-  //   aroma: ["white flowers", "honey", "fresh herbs"],
+    shortDescription:
+      "Silky, floral, and refined — delicate high-altitude tea from Nepal.",
 
-  //   flavors: ["Honey", "White Flowers", "Stone Fruit"],
+    aroma: ["white flowers", "honey", "fresh herbs"],
 
-  //   info: {
-  //     origin: {
-  //       value: "Ilam, Nepal",
-  //       blurb:
-  //         "Grown in the higher reaches of Ilam, where cool mountain conditions encourage slow development of the finest young buds.",
-  //     },
+    flavors: ["Honey", "White Flowers", "Stone Fruit"],
 
-  //     altitude: {
-  //       value: "2,000–2,400 m",
-  //       blurb:
-  //         "The higher elevation and cooler climate contribute to slower leaf growth and a more delicate, aromatic cup.",
-  //     },
+    info: {
+      origin: {
+        value: "Ilam, Nepal",
+        blurb:
+          "Grown in the higher reaches of Ilam, where cool mountain conditions encourage slow development of the finest young buds.",
+      },
 
-  //     process: {
-  //       value: "Delicately processed",
-  //       blurb:
-  //         "Young buds and leaves are handled gently to preserve their natural sweetness, floral aromas, and silky texture.",
-  //     },
+      altitude: {
+        value: "2,000–2,400 m",
+        blurb:
+          "The higher elevation and cooler climate contribute to slower leaf growth and a more delicate, aromatic cup.",
+      },
 
-  //     variety: {
-  //       value: "Camellia sinensis",
-  //       blurb:
-  //         "Produced from carefully selected young leaves and buds of the Camellia sinensis tea plant.",
-  //     },
+      process: {
+        value: "Delicately processed",
+        blurb:
+          "Young buds and leaves are handled gently to preserve their natural sweetness, floral aromas, and silky texture.",
+      },
 
-  //     harvest: {
-  //       value: "Young buds",
-  //       blurb:
-  //         "Collected from tender buds and young leaves prized for their delicate texture and concentrated character.",
-  //     },
+      variety: {
+        value: "Camellia sinensis",
+        blurb:
+          "Produced from carefully selected young leaves and buds of the Camellia sinensis tea plant.",
+      },
 
-  //     oxidation: {
-  //       value: "Very low",
-  //       blurb:
-  //         "Minimal oxidation preserves the tea's delicate aroma, natural sweetness, and bright character.",
-  //     },
-  //   },
+      harvest: {
+        value: "Young buds",
+        blurb:
+          "Collected from tender buds and young leaves prized for their delicate texture and concentrated character.",
+      },
 
-  //   rating: 4.9,
-  //   reviews: 18,
+      oxidation: {
+        value: "Very low",
+        blurb:
+          "Minimal oxidation preserves the tea's delicate aroma, natural sweetness, and bright character.",
+      },
+    },
 
-  //   available: true,
-  //   instock: true,
-  //   discount: false,
+    rating: 4.9,
+    reviews: 18,
 
-  //   faqs: [
-  //     {
-  //       question: "What makes Silver Tips different?",
-  //       answer:
-  //         "Silver Tips is made from young buds and tender leaves, giving it a softer body, delicate floral character, and naturally sweet finish.",
-  //     },
-  //     {
-  //       question: "How should I brew this tea?",
-  //       answer:
-  //         "Use around 3g of tea per 250ml of water at approximately 85°C. Steep for 2–3 minutes for the best balance.",
-  //     },
-  //     {
-  //       question: "Can I steep the leaves more than once?",
-  //       answer:
-  //         "Yes. Silver Tips is well suited to multiple infusions, with later steeps often becoming softer and more aromatic.",
-  //     },
-  //     {
-  //       question: "How should I store the tea?",
-  //       answer:
-  //         "Store it airtight and keep it away from direct sunlight, moisture, heat, and strong-smelling foods.",
-  //     },
-  //   ],
+    available: true,
+    instock: true,
+    discount: false,
 
-  //   ritual: {
-  //     type: "steeping",
-  //     method: "Steeping ritual",
-  //     dose: "3g",
-  //     doseLabel: "Leaf",
-  //     water: "250ml",
-  //     waterLabel: "Water",
-  //     temperature: "85°C",
+    faqs: [
+      {
+        question: "What makes Silver Tips different?",
+        answer:
+          "Silver Tips is made from young buds and tender leaves, giving it a softer body, delicate floral character, and naturally sweet finish.",
+      },
+      {
+        question: "How should I brew this tea?",
+        answer:
+          "Use around 3g of tea per 250ml of water at approximately 85°C. Steep for 2–3 minutes for the best balance.",
+      },
+      {
+        question: "Can I steep the leaves more than once?",
+        answer:
+          "Yes. Silver Tips is well suited to multiple infusions, with later steeps often becoming softer and more aromatic.",
+      },
+      {
+        question: "How should I store the tea?",
+        answer:
+          "Store it airtight and keep it away from direct sunlight, moisture, heat, and strong-smelling foods.",
+      },
+    ],
 
-  //     methods: {
-  //       western: {
-  //         label: "Western",
-  //         steeps: [
-  //           { number: 1, duration: 180 },
-  //           { number: 2, duration: 240 },
-  //           { number: 3, duration: 300 },
-  //         ],
-  //       },
+    ritual: {
+      type: "steeping",
+      method: "Steeping ritual",
+      dose: "3g",
+      doseLabel: "Leaf",
+      water: "250ml",
+      waterLabel: "Water",
+      temperature: "85°C",
 
-  //       gongfu: {
-  //         label: "Gongfu",
-  //         steeps: [
-  //           { number: 1, duration: 25 },
-  //           { number: 2, duration: 40 },
-  //           { number: 3, duration: 60 },
-  //         ],
-  //       },
-  //     },
-  //   },
-  // },
+      methods: {
+        western: {
+          label: "Western",
+          steeps: [
+            { number: 1, duration: 180 },
+            { number: 2, duration: 240 },
+            { number: 3, duration: 300 },
+          ],
+        },
+
+        gongfu: {
+          label: "Gongfu",
+          steeps: [
+            { number: 1, duration: 25 },
+            { number: 2, duration: 40 },
+            { number: 3, duration: 60 },
+          ],
+        },
+      },
+    },
+  },
+
+  {
+    _id: "vaidya-herbal-tea-100-ILAM",
+    name: "Vaidya",
+    shortName: "Herbal Tea – 100g [Loose Leaf]",
+    slug: "vaidya-herbal-tea-100g",
+
+    frontImage: tea6,
+    image: tea3,
+    hoverImage: tea3,
+    imageColor: "#8FA37F",
+    characterImage: vaidya,
+
+    category: "tea",
+    type: "leaves",
+
+    eye: "A Herbal Cup",
+    description2: "Herbal Tea",
+    shortDescription2: "“Take a moment for a quiet cup.” — Vaidya",
+    icon: vaidya,
+    background: "bg-[#E8EFE5]",
+    text: "text-[#354537]",
+    accent: "#79916D",
+    hillColors: ["#DCE8D8", "#BFCFB8", "#98AE8C", "#6F8B69"],
+
+    teaType: "Herbal Tea",
+
+    price: 1450,
+    sizeOptions: [
+      { grams: 50, price: 800 },
+      { grams: 100, price: 1450 },
+      { grams: 250, price: 3200 },
+    ],
+
+    formOptions: ["Whole-leaf tin", "Tea Bag"],
+
+    description: "Product-specific tasting and origin details are coming soon.",
+    shortDescription: "An herbal tea; more details coming soon.",
+
+    available: true,
+    instock: true,
+    discount: false,
+  },
 ];

@@ -21,9 +21,9 @@ const ProductDetailsLeft = ({
 
   const productDescription = product.shortDescription || product.description;
 
-  const productTypeLabel =
-    product.type ||
-    (isBeans ? "Specialty Coffee" : product.teaType || "Specialty Tea");
+  const productTypeLabel = isBeans
+    ? "Specialty Coffee"
+    : product.teaType || "Specialty Tea";
 
   const productTaste =
     product.taste || product.flavors?.join(", ") || "Not specified";
@@ -122,11 +122,11 @@ const ProductDetailsLeft = ({
       <div className="absolute inset-0 bg-gradient-to-r from-[#241B2D]/95 via-[#241B2D]/65 to-[#241B2D]/30" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#241B2D]/95 via-transparent to-[#241B2D]/40" />
       {/* Beans / Leaves Toggle */}
-      <div className="absolute left-1/2 top-5 z-20 flex -translate-x-1/2 items-center gap-2 lg:left-[calc(100%_+_1.5rem)] lg:top-10 lg:-translate-y-1/2">
+      <div className="absolute left-1/2 top-5 z-20 flex -translate-x-1/2 items-center lg:left-[calc(100%_+_1.5rem)] lg:top-10 lg:-translate-y-1/2">
         <div className="relative isolate flex rounded-full border border-white/20 bg-[#241B2D]/75 p-1.5 shadow-[0_10px_40px_rgba(0,0,0,0.25)] backdrop-blur-xl">
-          {/* Sliding background */}
+          {/* Sliding background for Beans and Leaves */}
           <motion.div
-            className="absolute bottom-1.5 top-1.5 left-1.5 z-0 w-[calc(50%-6px)] rounded-full bg-[#E8DDF1]"
+            className="absolute bottom-1.5 left-1.5 top-1.5 z-0 w-[calc((100%-12px)/3)] rounded-full bg-[#E8DDF1]"
             animate={{
               x: productType === "leaves" ? "100%" : "0%",
             }}
@@ -138,6 +138,7 @@ const ProductDetailsLeft = ({
             }}
           />
 
+          {/* Beans and Leaves */}
           {[
             { id: "beans", label: "Beans", icon: Coffee },
             { id: "leaves", label: "Leaves", icon: Leaf },
@@ -151,7 +152,7 @@ const ProductDetailsLeft = ({
                 type="button"
                 onClick={() => setProductType(option.id)}
                 whileTap={{ scale: 0.96 }}
-                className={`relative z-10 flex min-w-[125px] cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-3 text-[9px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 sm:min-w-[145px] sm:px-5 sm:text-[10px] ${
+                className={`relative z-10 flex min-w-[105px] cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-3 text-[9px] font-bold uppercase tracking-[0.14em] transition-colors duration-300 sm:min-w-[125px] sm:px-5 sm:text-[10px] ${
                   active ? "text-[#40344D]" : "text-white/60 hover:text-white"
                 }`}
               >
@@ -169,28 +170,28 @@ const ProductDetailsLeft = ({
               </motion.button>
             );
           })}
-        </div>
-        <Link
-          to="/gift"
-          className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full border border-[#D9A9B9] bg-gradient-to-br from-[#F6DCE7] via-[#EED5E8] to-[#E4D9F2] px-5 py-3 text-[9px] font-bold uppercase tracking-[0.14em] text-[#68445F] shadow-[0_8px_28px_rgba(126,76,111,0.18)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C98DA8] hover:shadow-[0_12px_32px_rgba(126,76,111,0.25)] sm:px-6 sm:text-[10px] dark:border-[#8E647F] dark:from-[#503247] dark:via-[#49334F] dark:to-[#39304F] dark:text-[#F6DCE7] dark:hover:border-[#C18EAE]"
-        >
-          {/* Decorative glow */}
-          <span className="absolute -right-3 -top-4 h-12 w-12 rounded-full bg-white/40 blur-xl transition-all duration-500 group-hover:scale-150 dark:bg-[#D9A9B9]/20" />
 
-          {/* Gift icon */}
-          <motion.span
-            whileHover={{ rotate: [-8, 8, -6, 0], scale: 1.12 }}
-            transition={{ duration: 0.4 }}
-            className="relative"
+          {/* Gifts - navigates to gift section */}
+          <Link
+            to="/gift"
+            className="group relative z-10 flex min-w-[105px] items-center justify-center gap-2 overflow-hidden rounded-full border border-transparent bg-gradient-to-br from-[#F6DCE7]/95 via-[#EED5E8]/95 to-[#E4D9F2]/95 px-4 py-3 text-[9px] font-bold uppercase tracking-[0.14em] text-[#68445F] shadow-[0_3px_12px_rgba(126,76,111,0.12)] transition-all duration-300 hover:border-[#D9A9B9] hover:shadow-[0_5px_18px_rgba(126,76,111,0.22)] sm:min-w-[135px] sm:px-5 sm:text-[10px] dark:from-[#503247] dark:via-[#49334F] dark:to-[#39304F] dark:text-[#F6DCE7] dark:hover:border-[#8E647F]"
           >
-            <Gift size={15} strokeWidth={1.8} />
-          </motion.span>
+            {/* Soft glow */}
+            <span className="pointer-events-none absolute -right-3 -top-4 h-12 w-12 rounded-full bg-white/40 blur-xl transition-transform duration-500 group-hover:scale-150 dark:bg-[#D9A9B9]/20" />
 
-          <span className="relative">Gifts</span>
+            <motion.span
+              whileHover={{ rotate: [-8, 8, -6, 0], scale: 1.12 }}
+              transition={{ duration: 0.4 }}
+              className="relative"
+            >
+              <Gift size={15} strokeWidth={1.8} />
+            </motion.span>
 
-          {/* Ribbon accent */}
-          <span className="relative h-1.5 w-1.5 rounded-full bg-[#B87999] dark:bg-[#D9A9B9] animate-bounce" />
-        </Link>
+            <span className="relative">Gifts</span>
+
+            <span className="relative h-1.5 w-1.5 rounded-full bg-[#B87999] dark:bg-[#D9A9B9]" />
+          </Link>
+        </div>
       </div>
       {/* Main Content */}
       <div className="relative z-10 flex h-full flex-col px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-9 ">
