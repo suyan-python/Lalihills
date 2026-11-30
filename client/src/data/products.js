@@ -46,7 +46,7 @@ export const coffeeProducts = [
       "filter-roast-anaerobic-special-edition-250g-DHANKUTA",
       27,
     ),
-    imageColor: "#D5B77A",
+    imageColor: "#2E3550",
     characterImage: jhakri,
 
     category: "coffee",
@@ -215,7 +215,7 @@ export const coffeeProducts = [
       "filter-roast-anaerobic-monarch-250g-DHANKUTA",
       3,
     ),
-    imageColor: "#C8D2B8",
+    imageColor: "#D9952B",
     characterImage: maruni,
 
     eye: "The Everyday Favourite",
@@ -378,7 +378,7 @@ export const coffeeProducts = [
     frontImage: product4,
     image: product1,
     hoverImage: product1,
-    imageColor: "#D9A08F",
+    imageColor: "#E8B4AE",
     characterImage: muuiya,
 
     eye: "Light Roasted Coffee",
@@ -547,7 +547,7 @@ export const teaProducts = [
     frontImage: tea5,
     image: tea2,
     hoverImage: tea2,
-    imageColor: "#C9D8C2",
+    imageColor: "#2F4A3A",
     characterImage: raani,
 
     category: "tea",
@@ -698,7 +698,7 @@ export const teaProducts = [
     frontImage: tea4,
     image: tea1,
     hoverImage: tea1,
-    imageColor: "#D8DCC8",
+    imageColor: "#A9B8C2",
     characterImage: ani,
 
     category: "tea",
@@ -849,7 +849,7 @@ export const teaProducts = [
     frontImage: tea6,
     image: tea3,
     hoverImage: tea3,
-    imageColor: "#E0DED0",
+    imageColor: "#B0673A",
     characterImage: kala,
 
     category: "tea",

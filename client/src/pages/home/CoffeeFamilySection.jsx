@@ -162,8 +162,8 @@ function CoffeeProductCard({ product, index }) {
             </motion.div>
           )}
 
-          <div className="pointer-events-none absolute -right-8 -top-8 z-[1] h-32 w-32 rounded-full border border-white/35" />
-          <div className="pointer-events-none absolute -bottom-12 -left-8 z-[1] h-40 w-40 rounded-full border border-white/35" />
+          {/* <div className="pointer-events-none absolute -right-8 -top-8 z-[1] h-32 w-32 rounded-full border border-white/35" />
+          <div className="pointer-events-none absolute -bottom-12 -left-8 z-[1] h-40 w-40 rounded-full border border-white/35" /> */}
 
           <span className="absolute bottom-3 right-3 z-[3] grid h-9 w-9 place-items-center rounded-full bg-white/75 text-[#49345E] opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100">
             <ArrowUpRight size={17} />
@@ -461,7 +461,7 @@ export default function CoffeeFamilySection({
                   delay: 0.15,
                 },
               }}
-              className="relative z-10 h-52 w-52 shrink-0 "
+              className="relative z-10 h-72 w-7h-72 shrink-0 "
             >
               {/* Floating character */}
               <motion.img
@@ -498,7 +498,7 @@ export default function CoffeeFamilySection({
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.65, delay: 0.3 }}
-              className="relative isolate max-w-2xl overflow-hidden rounded-[2rem] border border-[#DCCFE8] bg-[#F8F4FB] px-6 py-7 shadow-[0_12px_35px_rgba(64,52,77,0.05)] sm:px-10 sm:py-9"
+              className="relative isolate max-w-2xl overflow-hidden rounded-[2rem] border border-[#DCCFE8] bg-[#F8F4FB] px-6 py-7 shadow-[0_12px_35px_rgba(64,52,77,0.05)] sm:px-10 sm:py-9  text-center"
             >
               {/* Speech bubble pointer */}
               <div className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-l border-t border-[#DCCFE8] bg-[#F8F4FB] sm:-left-2 sm:top-1/2 sm:-translate-y-1/2 sm:rotate-[-45deg]" />
@@ -516,7 +516,7 @@ export default function CoffeeFamilySection({
                 "
               </h2>
 
-              <p className="mt-4 text-sm leading-7 text-[#766A80] sm:text-base">
+              <p className="mt-4 text-sm leading-7 text-[#766A80] sm:text-base max-w-lg  mx-auto">
                 We all have our own personalities, our own little quirks, and a
                 different story to tell. So, come meet everyone!
               </p>

@@ -158,7 +158,7 @@ function TeaProductCard({ product, index }) {
                 delay: 0.2 + index * 0.12,
               },
             }}
-            className="absolute top-1/2 z-[2] h-28 w-20 -translate-y-1/2 sm:h-32 sm:w-26 md:h-40 md:w-32 lg:h-72 lg:w-52"
+            className="absolute top-1/2 z-[2] h-28 w-20 -translate-y-1/2 sm:h-32 sm:w-26 md:h-40 md:w-32 lg:h-62 lg:w-52"
           >
             <motion.img
               src={product.characterImage}
@@ -178,8 +178,8 @@ function TeaProductCard({ product, index }) {
         )}
 
         {/* Decorative rings */}
-        <div className="pointer-events-none absolute -right-8 -top-8 z-[2] h-32 w-32 rounded-full border border-white/35" />
-        <div className="pointer-events-none absolute -bottom-12 -left-8 z-[2] h-40 w-40 rounded-full border border-white/35" />
+        {/* <div className="pointer-events-none absolute -right-8 -top-8 z-[2] h-32 w-32 rounded-full border border-white/35" />
+        <div className="pointer-events-none absolute -bottom-12 -left-8 z-[2] h-40 w-40 rounded-full border border-white/35" /> */}
 
         {/* Hover arrow */}
         <span className="absolute bottom-3 right-3 z-[3] grid h-9 w-9 place-items-center rounded-full bg-white/75 text-[#49345E] opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100">
@@ -592,7 +592,7 @@ export default function TeaFamilySection({
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.12 }}
-            className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-3 xl:gap-6"
+            className="grid grid-cols-2 gap-4 md:grid-cols-4 sm:gap-5 xl:gap-6"
           >
             {teaProducts.map((product, index) => (
               <TeaProductCard
