@@ -90,10 +90,6 @@ const Checkout = () => {
                 <h1 className="header text-4xl font-bold leading-none tracking-[-0.045em] text-[#40344D] dark:text-[#F2EAF8] sm:text-5xl">
                   Checkout
                 </h1>
-
-                <p className="mt-3 text-[11px] leading-5 text-[#766A80] dark:text-[#B9A9C7]">
-                  You're just a few steps away from a little piece of the hills.
-                </p>
               </div>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
                 <span className="text-[8px] font-bold uppercase tracking-[0.16em] text-[#766A80] dark:text-[#B9A9C7]">
@@ -136,9 +132,6 @@ const Checkout = () => {
                   <h2 className="header text-xl font-bold tracking-[-0.025em] text-[#40344D] dark:text-[#F2EAF8] sm:text-2xl">
                     Contact information
                   </h2>
-                  <p className="mt-1 text-[9px] text-[#766A80] dark:text-[#B9A9C7]">
-                    Where can we reach you?
-                  </p>
                 </div>
               </div>
 
@@ -192,9 +185,6 @@ const Checkout = () => {
                   <h2 className="header text-xl font-bold tracking-[-0.025em] text-[#40344D] dark:text-[#F2EAF8] sm:text-2xl">
                     Delivery address
                   </h2>
-                  <p className="mt-1 text-[9px] text-[#766A80] dark:text-[#B9A9C7]">
-                    Where should we send your order?
-                  </p>
                 </div>
               </div>
 
@@ -261,9 +251,6 @@ const Checkout = () => {
                   <p className="text-sm font-semibold text-[#40344D] dark:text-[#F2EAF8]">
                     This is a gift
                   </p>
-                  <p className="mt-1 text-[11px] text-[#766A80] dark:text-[#B9A9C7]">
-                    Add a personal message for someone special.
-                  </p>
                 </div>
 
                 {/* <span className="text-xl">🎁</span> */}
@@ -277,9 +264,6 @@ const Checkout = () => {
                     <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#795A9C] dark:text-[#B99AD8]">
                       Your gift message
                     </p>
-                    <p className="mt-1 text-[11px] text-[#766A80] dark:text-[#B9A9C7]">
-                      We'll include this message with your gift.
-                    </p>
                   </div>
 
                   <textarea
@@ -288,7 +272,7 @@ const Checkout = () => {
                     onChange={handleChange}
                     rows={4}
                     maxLength={250}
-                    placeholder="Write something thoughtful..."
+                    placeholder="We'll include this message with your gift...."
                     className="min-h-28 w-full resize-none rounded-lg border border-[#D7C8E4] bg-white px-4 py-3.5 text-sm leading-6 text-[#40344D] outline-none transition-all duration-200 placeholder:text-[#A99BB3] hover:border-[#987BB2] focus:border-[#795A9C] focus:ring-4 focus:ring-[#795A9C]/10 dark:border-[#51415F] dark:bg-[#241B2D] dark:text-[#F2EAF8] dark:placeholder:text-[#85758F] dark:focus:border-[#B99AD8]"
                   />
 
@@ -385,7 +369,7 @@ const Checkout = () => {
       </div>
 
       {/* RIGHT — ORDER SUMMARY */}
-      <aside className="relative w-full self-start bg-[#E4D9EE] px-5 py-12 dark:bg-[#241B2D] sm:px-8 sm:py-16 md:sticky md:top-0 md:w-[40%] md:px-8 md:py-20 lg:px-12">
+      <aside className="relative w-full self-start bg-[#E4D9EE] px-5 py-12 dark:bg-[#241B2D] sm:px-8 sm:py-16 md:sticky md:top-0 md:w-[40%] md:px-8 md:py-32 lg:px-12">
         {/* Subtle ambient decoration */}
         <div className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-[#B99AD8]/10 blur-[100px]" />
 
