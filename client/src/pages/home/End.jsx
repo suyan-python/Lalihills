@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { CircleDot, Sparkles, Star } from "lucide-react";
+import { Link } from "react-router-dom";
 
 import { coffeeProducts, teaProducts } from "../../data/products";
 import gift from "../../assets/characters/characters/vaidya.png";
@@ -23,105 +24,69 @@ const CollectionPanel = ({ title, subtitle, link, products, type }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative overflow-hidden rounded-[2rem] border border-[#D7C8E4] bg-[#ECE6F4]"
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.45, ease: "easeOut" }}
+      className="group relative isolate overflow-hidden rounded-[2rem] border border-[#D7C8E4] bg-[#ECE6F4]"
     >
-      {/* Soft background accents */}
-      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C8B2DF]/20 blur-3xl" />
-      <div className="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-white/60 blur-3xl" />
+      {/* Static background decoration */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at 85% 5%, rgba(200,178,223,0.22), transparent 42%), radial-gradient(ellipse at 10% 95%, rgba(255,255,255,0.65), transparent 40%)",
+        }}
+      />
 
       {/* Collection introduction */}
       <div className="relative z-10 flex min-h-[270px] flex-col items-center justify-center px-6 pb-5 pt-12 text-center sm:min-h-[300px]">
-        <motion.span
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.15 }}
-          className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#8C6BAA]"
-        >
+        <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#8C6BAA]">
           Discover our {type}
-        </motion.span>
+        </span>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.25, duration: 0.6 }}
-          className="header mt-4 text-4xl font-bold uppercase leading-tight tracking-tight text-[#40344D] sm:text-5xl md:text-6xl"
-        >
+        <h2 className="header mt-2 text-4xl font-bold uppercase leading-tight tracking-tight text-[#40344D] sm:text-5xl md:text-6xl">
           {title}
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.35 }}
-          className="mt-4 max-w-xs text-sm leading-relaxed text-[#766A80] sm:text-base"
-        >
+        <p className="mt-2 text-sm leading-relaxed text-[#766A80] sm:text-base">
           {subtitle}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.45 }}
-        >
+        <div>
           <Button to={link} variant="dark" size="md" className="mt-6">
             Explore {type}
           </Button>
-        </motion.div>
+        </div>
       </div>
 
       {/* Character introduction stage */}
-      <div className="relative z-10 mt-2 flex min-h-[185px] items-end justify-center px-4 sm:min-h-[220px] sm:px-8 overflow-hidden">
+      <div className="relative z-10 mt-2 flex min-h-[185px] items-end justify-center overflow-hidden px-4 sm:min-h-[220px] sm:px-8">
         {/* Grounding line */}
-        <div className="absolute bottom-5 left-[10%] right-[10%] h-px bg-gradient-to-r from-transparent via-[#B9A5CA]/60 to-transparent sm:bottom-7" />
+        <div className="absolute bottom-5 left-[10%] right-[10%] h-px bg-[#B9A5CA]/50 sm:bottom-7" />
 
         <div className="relative flex w-full max-w-md items-end justify-center gap-1 sm:gap-4">
-          {characters.map((character, index) => (
-            <motion.div
+          {characters.map((character) => (
+            <Link
               key={character._id}
-              initial={{ opacity: 0, y: 45, scale: 0.85 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{
-                delay: 0.5 + index * 0.16,
-                duration: 0.65,
-                type: "spring",
-                stiffness: 110,
-                damping: 14,
-              }}
-              className="group/character relative flex min-w-0 flex-1 flex-col items-center"
+              to={`/shop/${type}/${character.slug}`}
+              aria-label={`Explore ${character.name}`}
+              className="group/character relative flex min-w-0 flex-1 flex-col items-center outline-none"
             >
               {/* Character */}
-              <motion.img
+              <img
                 src={character.characterImage}
                 alt={`${character.name} character`}
-                className="h-[115px] w-full max-w-[100px] object-contain drop-shadow-[0_7px_8px_rgba(64,52,77,0.12)] sm:h-[155px] sm:max-w-[125px]"
-                whileHover={{
-                  y: -10,
-                  scale: 1.08,
-                  rotate: index % 2 === 0 ? -3 : 3,
-                }}
-                transition={{ type: "spring", stiffness: 180, damping: 12 }}
+                loading="lazy"
+                decoding="async"
+                className="h-[115px] w-full max-w-[100px] object-contain transition-transform duration-200 ease-out group-hover/character:-translate-y-1.5 group-hover/character:scale-[1.04] group-focus-visible/character:-translate-y-1.5 sm:h-[155px] sm:max-w-[125px]"
               />
 
               {/* Character name */}
-              <motion.span
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.7 + index * 0.16 }}
-                className="relative z-10 mb-2 mt-1 max-w-full truncate rounded-full border border-[#D7C8E4] bg-[#F8F4FB]/90 px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.12em] text-[#59466B] shadow-sm sm:text-[9px]"
-              >
+              <span className="relative z-10 mb-2 mt-1 max-w-full truncate rounded-full border border-[#D7C8E4] bg-[#F8F4FB] px-2.5 py-1 text-[8px] font-bold uppercase tracking-[0.12em] text-[#59466B] shadow-sm transition-colors duration-200 group-hover/character:border-[#987BB2] group-hover/character:text-[#795A9C] group-focus-visible/character:border-[#795A9C] sm:text-[9px]">
                 {character.name}
-              </motion.span>
-            </motion.div>
+              </span>
+            </Link>
           ))}
         </div>
       </div>
@@ -140,7 +105,7 @@ const End = () => {
           <CollectionPanel
             title="Get Your Beans"
             subtitle="Bold characters. Distinct origins. Coffee with a story to tell."
-            link="/shop/coffee"
+            link="#beans"
             products={coffeeProducts}
             type="coffee"
           />
@@ -148,7 +113,7 @@ const End = () => {
           <CollectionPanel
             title="Get Your Leaves"
             subtitle="A different kind of calm, shaped by the hills of Nepal."
-            link="/shop/tea"
+            link="#leaves"
             products={teaProducts}
             type="tea"
           />

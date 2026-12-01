@@ -107,97 +107,99 @@ function TeaProductCard({ product, index }) {
       transition={{ duration: 0.3 }}
       className={`group relative flex h-full flex-col rounded-[1.6rem] border border-[#DED2E9] bg-[#F8F4FB] p-3 shadow-[0_8px_30px_rgba(64,52,77,0.045)] transition-shadow duration-300 hover:z-50 hover:border-red hover:shadow-[0_18px_45px_rgba(64,52,77,0.12)] sm:p-4`}
     >
-      {/* Product image */}
-      <div
-        className="relative flex aspect-[4/4.2] items-center justify-center overflow-hidden rounded-[1.2rem]"
-        style={{
-          backgroundColor: product.imageColor || "#F8F4FB",
-        }}
-      >
-        {/* Pattern background */}
+      <Link to={productLink} aria-label={`View ${product.name} details`}>
+        {/* Product image */}
         <div
-          className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-25"
-          style={{ backgroundImage: `url("${pattern}")` }}
-        />
+          className="relative flex aspect-[4/4.2] items-center justify-center overflow-hidden rounded-[1.2rem]"
+          style={{
+            backgroundColor: product.imageColor || "#F8F4FB",
+          }}
+        >
+          {/* Pattern background */}
+          <div
+            className="pointer-events-none absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-25"
+            style={{ backgroundImage: `url("${pattern}")` }}
+          />
 
-        {/* Optional subtle overlay */}
-        <div className="pointer-events-none absolute inset-0 z-[1] bg-white/10" />
+          {/* Optional subtle overlay */}
+          <div className="pointer-events-none absolute inset-0 z-[1] bg-white/10" />
 
-        {/* Floating Character */}
-        {product.characterImage && (
-          <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.2,
-              y: 20,
-              rotate: -15,
-            }}
-            whileInView={{
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              rotate: 0,
-            }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{
-              opacity: { duration: 0.35 },
-              scale: {
-                type: "spring",
-                stiffness: 220,
-                damping: 12,
-                delay: 0.2 + index * 0.12,
-              },
-              y: {
-                type: "spring",
-                stiffness: 180,
-                damping: 12,
-                delay: 0.2 + index * 0.12,
-              },
-              rotate: {
-                type: "spring",
-                stiffness: 160,
-                damping: 12,
-                delay: 0.2 + index * 0.12,
-              },
-            }}
-            className="absolute top-1/2 z-[2] h-28 w-20 -translate-y-1/2 sm:h-32 sm:w-26 md:h-40 md:w-32 lg:h-62 lg:w-52"
-          >
-            <motion.img
-              src={product.characterImage}
-              alt={`${product.name} character`}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain drop-shadow-[0_5px_8px_rgba(55,39,68,0.18)]"
-              animate={
-                disableAmbientMotion
-                  ? undefined
-                  : {
-                      y: [0, -5, 0, -3, 0],
-                      rotate: [0, 2, 0, -2, 0],
-                    }
-              }
-              transition={
-                disableAmbientMotion
-                  ? undefined
-                  : {
-                      duration: 5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }
-              }
-            />
-          </motion.div>
-        )}
+          {/* Floating Character */}
+          {product.characterImage && (
+            <motion.div
+              initial={{
+                opacity: 0,
+                scale: 0.2,
+                y: 20,
+                rotate: -15,
+              }}
+              whileInView={{
+                opacity: 1,
+                scale: 1,
+                y: 0,
+                rotate: 0,
+              }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{
+                opacity: { duration: 0.35 },
+                scale: {
+                  type: "spring",
+                  stiffness: 220,
+                  damping: 12,
+                  delay: 0.2 + index * 0.12,
+                },
+                y: {
+                  type: "spring",
+                  stiffness: 180,
+                  damping: 12,
+                  delay: 0.2 + index * 0.12,
+                },
+                rotate: {
+                  type: "spring",
+                  stiffness: 160,
+                  damping: 12,
+                  delay: 0.2 + index * 0.12,
+                },
+              }}
+              className="absolute top-1/2 z-[2] h-28 w-20 -translate-y-1/2 sm:h-32 sm:w-26 md:h-40 md:w-32 lg:h-62 lg:w-52"
+            >
+              <motion.img
+                src={product.characterImage}
+                alt={`${product.name} character`}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-contain drop-shadow-[0_5px_8px_rgba(55,39,68,0.18)]"
+                animate={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        y: [0, -5, 0, -3, 0],
+                        rotate: [0, 2, 0, -2, 0],
+                      }
+                }
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        duration: 5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                }
+              />
+            </motion.div>
+          )}
 
-        {/* Decorative rings */}
-        {/* <div className="pointer-events-none absolute -right-8 -top-8 z-[2] h-32 w-32 rounded-full border border-white/35" />
+          {/* Decorative rings */}
+          {/* <div className="pointer-events-none absolute -right-8 -top-8 z-[2] h-32 w-32 rounded-full border border-white/35" />
         <div className="pointer-events-none absolute -bottom-12 -left-8 z-[2] h-40 w-40 rounded-full border border-white/35" /> */}
 
-        {/* Hover arrow */}
-        <span className="absolute bottom-3 right-3 z-[3] grid h-9 w-9 place-items-center rounded-full bg-white/75 text-[#49345E] opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100">
-          <ArrowUpRight size={17} />
-        </span>
-      </div>
+          {/* Hover arrow */}
+          <span className="absolute bottom-3 right-3 z-[3] grid h-9 w-9 place-items-center rounded-full bg-white/75 text-[#49345E] opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100">
+            <ArrowUpRight size={17} />
+          </span>
+        </div>
+      </Link>
 
       {/* Product information */}
       <div className="relative z-[2] flex flex-1 flex-col items-center justify-center px-1 pb-1 pt-2 sm:px-2 sm:pt-3">
@@ -212,9 +214,11 @@ function TeaProductCard({ product, index }) {
           </span>
         </div>
 
-        <h3 className="header text-center text-lg font-semibold leading-tight text-[#40344D] sm:text-xl">
-          {product.name}
-        </h3>
+        <Link to={productLink} className="w-full">
+          <h3 className="header text-center text-lg font-semibold leading-tight text-[#40344D] sm:text-xl">
+            {product.name}
+          </h3>
+        </Link>
 
         {product.flavors?.length > 0 && (
           <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">

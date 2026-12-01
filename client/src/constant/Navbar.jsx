@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, ChevronRight, Leaf, Sprout } from "lucide-react";
 
 // import logo from "/gold.png"
-import logo from "../assets/logo/logo4.svg";
+import logo from "../assets/logo/logo5.svg";
 
 import trending from "../assets/images/trending.jpg";
 import shop from "../assets/images/shop.jpg";
@@ -13,6 +13,7 @@ import stories from "../assets/images/stories.jpg";
 import socials from "../assets/images/socials.jpg";
 import about from "../assets/images/about.jpg";
 import support from "../assets/images/support.jpg";
+import FloatingCartButton from "../layouts/FloatingCartButton";
 
 const menuItems = [
   {
@@ -170,9 +171,60 @@ const menuItems = [
 const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeItem, setActiveItem] = useState("Trending");
+  const [navbarHidden, setNavbarHidden] = useState(false);
+  const { pathname } = useLocation();
 
   const activeMenu =
     menuItems.find((item) => item.title === activeItem) || menuItems[0];
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setNavbarHidden(false);
+      return undefined;
+    }
+
+    let previousScrollY = window.scrollY;
+    let frameId;
+
+    const updateNavbarVisibility = () => {
+      const hero = document.querySelector("[data-navbar-hero]");
+      const currentScrollY = window.scrollY;
+
+      if (!hero) {
+        setNavbarHidden(false);
+        return;
+      }
+
+      const heroHeight = hero.offsetHeight;
+      const heroTop = hero.getBoundingClientRect().top;
+      const halfwayPoint = heroTop + heroHeight * 0.5;
+
+      if (halfwayPoint > 0) {
+        setNavbarHidden(false);
+      } else if (currentScrollY > previousScrollY) {
+        setNavbarHidden(true);
+      } else if (currentScrollY < previousScrollY) {
+        setNavbarHidden(false);
+      }
+
+      previousScrollY = currentScrollY;
+    };
+
+    const scheduleUpdate = () => {
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(updateNavbarVisibility);
+    };
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    updateNavbarVisibility();
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [pathname]);
 
   // Prevent background scrolling while menu is open
   useEffect(() => {
@@ -187,84 +239,92 @@ const Navbar = () => {
     };
   }, [menuOpen]);
 
+  const isNavbarHidden = navbarHidden && !menuOpen;
+
   return (
     <>
-      <header className="fixed inset-x-0 top-1 z-[100] md:top-5 ">
-        <div className="flex h-24 items-center justify-between px-3 sm:px-8 lg:px-12 xl:px-16 text-lightWhite ">
-          {/* LOGO */}
+      <motion.header
+        animate={{
+          y: isNavbarHidden ? "-150%" : 0,
+          opacity: isNavbarHidden ? 0 : 1,
+        }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        aria-hidden={isNavbarHidden}
+        style={{ pointerEvents: isNavbarHidden ? "none" : "auto" }}
+        className="fixed inset-x-0 top-0 z-[100]"
+      >
+        <div className="relative flex h-[4rem] w-full items-center justify-between border-b border-[#D7C8E4] bg-[#F8F4FB]/95 px-5 text-[#40344D] shadow-[0_4px_18px_rgba(64,52,77,0.05)] sm:h-[4.75rem] sm:px-8 lg:px-12">
+          {/* LEFT COLLECTION NAVIGATION */}
+          <nav className="hidden items-center gap-8 md:flex">
+            {[
+              { label: "Beans", href: "/#beans" },
+              { label: "Leaves", href: "/#leaves" },
+              { label: "Gifts", href: "/#gifts" },
+            ].map((item) => (
+              <Link
+                key={item.label}
+                to={item.href}
+                className="header group relative py-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-darkPurple transition-colors duration-200 hover:text-[#795A9C]"
+              >
+                {item.label}
+
+                <span className="absolute bottom-0 left-0 h-px w-0 bg-[#795A9C] transition-all duration-300 group-hover:w-full" />
+              </Link>
+            ))}
+          </nav>
+
+          {/* CENTERED LOGO */}
           <Link
             to="/"
-            className="group relative z-[110] flex items-center"
-            aria-label="Laali Hills"
+            className="absolute md:left-1/2 md:top-1/2 z-[110] md:-translate-x-1/2 md:-translate-y-1/2"
+            aria-label="Laali Hills home"
+            tabIndex={isNavbarHidden ? -1 : 0}
           >
             <img
               src={logo}
               alt="Laali Hills"
-              className="
-        block
-        h-8
-        w-auto
-        object-contain
-        sm:h-9
-        lg:h-14
-    "
+              className="block h-5 w-auto object-contain transition-opacity duration-200 hover:opacity-75 md:h-8"
             />
           </Link>
 
-          {/* BURGER */}
-          <button
+          {/* RIGHT CART */}
+          <div className="ml-auto">
+            <FloatingCartButton />
+          </div>
+        </div>
+
+        {/* MENU BUTTON */}
+        {/* <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="group relative z-[110] flex h-12 w-12 items-center justify-center"
+            tabIndex={isNavbarHidden ? -1 : 0}
+            className="group relative z-[110] flex h-11 items-center gap-3 rounded-full border border-[#D7C8E4]/80 bg-[#EEE6F4]/70 px-4 transition-colors duration-200 hover:border-[#B99AD8] hover:bg-[#EEE6F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#795A9C] focus-visible:ring-offset-2"
           >
-            <span className="relative flex h-6 w-7 flex-col justify-center cursor-pointer">
+            <span className="relative flex h-5 w-5 flex-col items-end justify-center gap-[5px]">
               <motion.span
                 animate={
                   menuOpen
-                    ? {
-                        rotate: 45,
-                        y: 0,
-                      }
-                    : {
-                        rotate: 0,
-                        y: -4,
-                      }
+                    ? { rotate: 45, y: 3, width: "100%" }
+                    : { rotate: 0, y: 0, width: "100%" }
                 }
-                transition={{
-                  duration: 0.35,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className={`absolute left-0 h-px w-7 ${
-                  menuOpen ? "bg-stone" : "bg-red"
-                }`}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="h-px rounded-full bg-[#795A9C]"
               />
 
               <motion.span
                 animate={
                   menuOpen
-                    ? {
-                        rotate: -45,
-                        y: 0,
-                      }
-                    : {
-                        rotate: 0,
-                        y: 4,
-                      }
+                    ? { rotate: -45, y: -3, width: "100%" }
+                    : { rotate: 0, y: 0, width: "65%" }
                 }
-                transition={{
-                  duration: 0.35,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className={`absolute left-0 h-px w-7 ${
-                  menuOpen ? "bg-stone" : "bg-red"
-                }`}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="h-px rounded-full bg-[#795A9C]"
               />
             </span>
-          </button>
-        </div>
-      </header>
+            </button> */}
+      </motion.header>
 
       <AnimatePresence>
         {menuOpen && (
@@ -276,7 +336,7 @@ const Navbar = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 z-[90] bg-black/80 backdrop-blur-[5px]"
+              className="fixed inset-0 z-[90] bg-darkPurple/45 backdrop-blur-[3px]"
             />
             {/* =================================================
                 DESKTOP MENU
@@ -298,14 +358,23 @@ const Navbar = () => {
                 duration: 0.65,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="fixed right-0 top-0 z-[95] hidden h-fit w-full overflow-hidden bg-purple lg:block"
+              className="fixed inset-x-3 bottom-3 top-8 z-[95] hidden overflow-hidden rounded-[2rem] border border-soil/10 bg-lightCream shadow-[0_24px_80px_rgba(25,20,38,0.22)] lg:block"
             >
               <div className="flex h-full w-full">
                 {/* ==========================================
                     LEFT NAVIGATION
                 =========================================== */}
 
-                <div className="relative flex w-[20%] flex-col border-r border-lightWhite/10 px-10 pb-12 pt-32 xl:px-16">
+                <div className="relative flex w-[20%] flex-col border-r border-soil/10 bg-[#F7F1E8] px-7 pb-10 pt-32 xl:px-12">
+                  <div className="mb-7 px-3">
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-red">
+                      A little hello
+                    </p>
+                    <p className="header mt-2 text-lg text-soil">
+                      Where shall we wander?
+                    </p>
+                  </div>
+
                   {/* Main menu */}
                   <nav className="flex flex-1 flex-col justify-start ">
                     {menuItems.map((item, index) => {
@@ -329,7 +398,11 @@ const Navbar = () => {
                             delay: 0.08 + index * 0.045,
                             duration: 0.5,
                           }}
-                          className="group flex w-full items-center justify-between border-b border-lightWhite/10 py-4 text-left"
+                          className={`group flex w-full items-center justify-between border-b border-soil/10 px-4 py-4 text-left transition-colors duration-300 ${
+                            isActive
+                              ? "rounded-2xl border-transparent bg-white/70 shadow-sm"
+                              : "hover:rounded-2xl hover:bg-white/45"
+                          }`}
                         >
                           <Link
                             to={item.path}
@@ -352,8 +425,8 @@ const Navbar = () => {
                             <span
                               className={` header md:text-base tracking-[-0.025em] transition-colors duration-300 xl:text-2xl ${
                                 isActive
-                                  ? "text-darkPurple"
-                                  : "text-darkPurple/45 group-hover:text-darkPurple/75"
+                                  ? "text-red"
+                                  : "text-soil/55 group-hover:text-soil"
                               }`}
                             >
                               {item.title}
@@ -365,8 +438,8 @@ const Navbar = () => {
                             strokeWidth={1}
                             className={`transition-all duration-300 ${
                               isActive
-                                ? "translate-x-0 text-lightWhite opacity-100"
-                                : "-translate-x-2 text-lightWhite/45 opacity-0"
+                                ? "translate-x-0 text-red opacity-100"
+                                : "-translate-x-2 text-soil/35 opacity-0"
                             }`}
                           />
                         </motion.div>
@@ -379,7 +452,7 @@ const Navbar = () => {
     RIGHT PREVIEW
 =========================================== */}
 
-                <div className="relative flex w-[80%] overflow-hidden bg-darkPurple">
+                <div className="relative flex w-[80%] overflow-hidden bg-[#40344D]">
                   <div className="pointer-events-none absolute inset-0 overflow-hidden">
                     {/* Large leaf */}
                     <Leaf
@@ -588,12 +661,12 @@ const Navbar = () => {
                           duration: 0.7,
                           ease: [0.22, 1, 0.36, 1],
                         }}
-                        className="absolute inset-0 px-5"
+                        className="absolute inset-0 px-5 py-5"
                       >
                         <img
                           src={activeMenu.image}
                           alt={`${activeMenu.title} preview`}
-                          className="h-full w-full object-cover "
+                          className="h-full w-full rounded-[1.5rem] object-cover"
                         />
 
                         {/* Bottom information */}
@@ -646,9 +719,18 @@ const Navbar = () => {
                 duration: 0.55,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="fixed inset-0 z-[90] overflow-y-auto bg-darkPurple lg:hidden"
+              className="fixed inset-0 z-[90] overflow-y-auto bg-lightCream lg:hidden"
             >
               <div className="min-h-full px-6 pb-10 pt-32 sm:px-10">
+                <div className="mb-8">
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.25em] text-red">
+                    A little hello from the hills
+                  </p>
+                  <p className="header mt-2 text-2xl text-soil">
+                    Where shall we wander?
+                  </p>
+                </div>
+
                 {/* Mobile menu */}
                 <nav>
                   {menuItems.map((item, index) => {
@@ -668,20 +750,25 @@ const Navbar = () => {
                           delay: 0.08 + index * 0.05,
                           duration: 0.45,
                         }}
-                        className="border-b border-lightWhite/10"
+                        className={`border-b border-soil/10 ${
+                          isActive ? "rounded-2xl bg-white/70 px-4" : "px-4"
+                        }`}
                       >
                         <div className="flex w-full items-center justify-between py-5 text-left">
-                          <Link
-                            to={item.path}
-                            onClick={() => setMenuOpen(false)}
-                            className={`text-xl ${
-                              isActive
-                                ? "text-lightWhite"
-                                : "text-lightWhite/70"
-                            }`}
-                          >
-                            {item.title}
-                          </Link>
+                          <div>
+                            <Link
+                              to={item.path}
+                              onClick={() => setMenuOpen(false)}
+                              className={`header text-lg ${
+                                isActive ? "text-red" : "text-darkPurple/80"
+                              }`}
+                            >
+                              {item.title}
+                            </Link>
+                            <p className="mt-1 text-[10px] leading-relaxed text-soil/60">
+                              {item.description}
+                            </p>
+                          </div>
 
                           <button
                             type="button"
@@ -692,6 +779,7 @@ const Navbar = () => {
                             aria-label={`${isActive ? "Collapse" : "Expand"} ${
                               item.title
                             } submenu`}
+                            className="ml-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-deepPurple transition-colors hover:bg-purple/60"
                           >
                             <motion.span
                               animate={{
@@ -706,7 +794,9 @@ const Navbar = () => {
                               <ChevronRight
                                 size={18}
                                 strokeWidth={1}
-                                className="text-lightWhite"
+                                className={
+                                  isActive ? "text-red" : "text-soil/55"
+                                }
                               />
                             </motion.span>
                           </button>
@@ -750,7 +840,7 @@ const Navbar = () => {
                                             ? subItem
                                             : subItem.path
                                         }
-                                        className="block w-full py-1 text-[11px] leading-5 text-lightWhite/60 transition-colors duration-300 hover:text-lightWhite sm:text-xs sm:leading-6"
+                                        className="block w-full py-1 text-[11px] leading-5 text-soil/65 transition-colors duration-300 hover:text-red sm:text-xs sm:leading-6"
                                       >
                                         {typeof subItem === "string"
                                           ? subItem
@@ -764,7 +854,7 @@ const Navbar = () => {
                                       key={subItem.title}
                                       className="space-y-2.5 sm:space-y-3"
                                     >
-                                      <p className="text-[7px] uppercase tracking-[0.25em] text-lightWhite/40 sm:text-[8px]">
+                                      <p className="text-[7px] font-semibold uppercase tracking-[0.25em] text-deepPurple/70 sm:text-[8px]">
                                         {subItem.title}
                                       </p>
 
@@ -774,7 +864,7 @@ const Navbar = () => {
                                             to={child.path}
                                             onClick={() => setMenuOpen(false)}
                                             key={child.path}
-                                            className="block w-full py-1 text-[11px] leading-5 text-lightWhite/60 transition-colors duration-300 hover:text-lightWhite sm:text-xs sm:leading-6"
+                                            className="block w-full py-1 text-[11px] leading-5 text-soil/65 transition-colors duration-300 hover:text-red sm:text-xs sm:leading-6"
                                           >
                                             {child.title}
                                           </Link>
@@ -795,11 +885,11 @@ const Navbar = () => {
                 {/* Mobile footer */}
 
                 <div className="mt-10">
-                  <p className="text-[8px] uppercase tracking-[0.3em] text-lightWhite/35">
+                  <p className="text-[8px] font-semibold uppercase tracking-[0.3em] text-deepPurple/60">
                     Nepal • Origin • Craft
                   </p>
 
-                  <p className="mt-2 text-xs italic text-lightWhite/55">
+                  <p className="mt-2 text-xs italic text-soil/70">
                     The hills are our beginning.
                   </p>
                 </div>

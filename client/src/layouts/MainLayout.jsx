@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import Banner from "../constant/Banner";
 import Navbar from "../constant/Navbar";
 import Footer from "../constant/Footer";
+import FooterBt from "../constant/FooterBT";
 
 const MainLayout = () => {
   const { pathname } = useLocation();
@@ -11,7 +12,7 @@ const MainLayout = () => {
 
   return (
     <div className="min-h-screen">
-      {!isProductPage && <Banner />}
+      {/* {!isProductPage && <Banner />} */}
       {<Navbar />}
 
       <main className="relative">
@@ -19,6 +20,7 @@ const MainLayout = () => {
       </main>
 
       {/* {!isProductPage && <Footer />} */}
+      <FooterBt />
       <Footer />
     </div>
   );

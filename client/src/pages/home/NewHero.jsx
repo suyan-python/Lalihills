@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useSpring } from "framer-motion";
 import { ArrowRight, Quote } from "lucide-react";
 
 import { coffeeProducts, teaProducts } from "../../data/products";
@@ -44,7 +44,7 @@ const characterPositions = [
 export default function NewHero() {
   const [activeIndex, setActiveIndex] = useState(null);
 
-  const activeProduct = products[activeIndex ?? 0];
+  const activeProduct = products[activeIndex ?? 6];
 
   const heroRef = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -53,12 +53,17 @@ export default function NewHero() {
     target: heroRef,
     offset: ["start start", "end start"],
   });
-
-  const titleY = useTransform(
+  const titleYProgress = useTransform(
     scrollYProgress,
     [0, 0.5],
-    reduceMotion ? [0, 0] : [0, 100],
+    reduceMotion ? [0, 0] : [0, 140],
   );
+
+  const titleY = useSpring(titleYProgress, {
+    stiffness: 35,
+    damping: 25,
+    mass: 1.2,
+  });
 
   const selectProduct = (index) => {
     setActiveIndex(index);
@@ -73,35 +78,29 @@ export default function NewHero() {
   return (
     <section
       ref={heroRef}
-      className="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-lightWhite dark:bg-darkInk"
+      data-navbar-hero
+      className="relative isolate flex min-h-[100svh] items-start justify-center overflow-hidden bg-lightWhite dark:bg-darkInk"
     >
-      {/* Constant Background Image */}
-      <div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url(${background})`,
-        }}
-      />
-
       {/* Background color */}
       <AnimatePresence mode="sync">
         <motion.div
           key={activeProduct.name}
           className={`absolute inset-0 z-[1] ${activeProduct.background}`}
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.28 }}
+          animate={{ opacity: 0.88 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 1 }}
         />
       </AnimatePresence>
 
-      {/* Transparent sky lets the headline show above the foreground hills. */}
-      <div className="pointer-events-none absolute inset-0 z-10">
+      {/* Ambient glow behind the foreground mountains */}
+      <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden ">
+        {/* Foreground hills and mountains — keep sharp */}
         <img
           src={background}
           alt=""
           aria-hidden="true"
-          className="h-full w-full object-cover object-center"
+          className="relative h-full w-full object-cover object-center"
         />
       </div>
 
@@ -235,7 +234,7 @@ export default function NewHero() {
       </div> */}
 
       {/* Content */}
-      <div className="relative mx-auto flex w-full max-w-xl flex-col items-start px-5 py-20 text-center text-white sm:px-8">
+      <div className="relative  mx-auto flex w-full max-w-xl flex-col items-start px-5 py-32 text-center text-white sm:px-8 ">
         {/* Product eyebrow */}
         <AnimatePresence mode="wait">
           <motion.p
@@ -254,7 +253,7 @@ export default function NewHero() {
         <div className="relative z-[5]">
           <motion.h1
             key={activeProduct._id}
-            className="header text-4xl font-semibold leading-[1.08] tracking-tight text-start text-deepPurple dark:text-lightCream sm:text-6xl lg:text-7xl"
+            className="header text-4xl font-semibold leading-[1.08] tracking-tight text-start text-deepPurple dark:text-lightCream sm:text-6xl lg:text-7xl "
             style={{ y: titleY }}
           >
             Best brews
@@ -268,7 +267,7 @@ export default function NewHero() {
 
         {/* Character Selector */}
         <div
-          className="relative z-30 mt-12 grid w-full max-w-5xl grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 "
+          className="relative z-30 mt-5 md:mt-20 grid w-full max-w-5xl grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 "
           onMouseLeave={clearProductSelection}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -343,12 +342,12 @@ export default function NewHero() {
                 {/* Character Details */}
                 <div className="relative  min-w-0 flex-1">
                   <p
-                    className={`truncate header text-xs font-semibold tracking-wide transition-colors sm:text-sm text-purple `}
+                    className={`truncate header text-xs font-semibold tracking-wide transition-colors sm:text-sm text-lightCream `}
                   >
                     {product.name}
                   </p>
 
-                  <p className="mt-1 line-clamp-2 text-[9px] leading-relaxed text-purple/55 font-light sm:text-[11px] uppercase">
+                  <p className="mt-1 line-clamp-2 text-[9px] leading-relaxed text-lightWhite font-light sm:text-[10px] uppercase">
                     {product.description2 || product.shortDescription}
                   </p>
                 </div>
@@ -358,7 +357,7 @@ export default function NewHero() {
         </div>
 
         {/* CTA */}
-        <div className="header relative z-20 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        {/* <div className="header relative z-20 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             to={productLink}
             className="group inline-flex items-center justify-center gap-3 rounded-full
@@ -386,7 +385,7 @@ export default function NewHero() {
 
             <span className="mt-1 h-[2px] w-full origin-left scale-x-100 rounded-full bg-orange transition-transform duration-300 group-hover:scale-x-0" />
           </div>
-        </div>
+        </div> */}
       </div>
     </section>
   );
