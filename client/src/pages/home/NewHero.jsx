@@ -44,7 +44,7 @@ const characterPositions = [
 export default function NewHero() {
   const [activeIndex, setActiveIndex] = useState(null);
 
-  const activeProduct = products[activeIndex ?? 6];
+  const activeProduct = activeIndex !== null ? products[activeIndex] : null;
 
   const heroRef = useRef(null);
   const reduceMotion = useReducedMotion();
@@ -79,18 +79,20 @@ export default function NewHero() {
     <section
       ref={heroRef}
       data-navbar-hero
-      className="relative isolate flex min-h-[100svh] items-start justify-center overflow-hidden bg-lightWhite dark:bg-darkInk"
+      className="relative isolate flex min-h-[100svh] items-start justify-center overflow-hidden bg-lightCream dark:bg-darkInk"
     >
       {/* Background color */}
       <AnimatePresence mode="sync">
-        <motion.div
-          key={activeProduct.name}
-          className={`absolute inset-0 z-[1] ${activeProduct.background}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.88 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1 }}
-        />
+        {activeProduct && (
+          <motion.div
+            key={activeProduct.name}
+            className={`absolute inset-0 z-[1] ${activeProduct.background}`}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.88 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1 }}
+          />
+        )}
       </AnimatePresence>
 
       {/* Ambient glow behind the foreground mountains */}
@@ -238,21 +240,22 @@ export default function NewHero() {
         {/* Product eyebrow */}
         <AnimatePresence mode="wait">
           <motion.p
-            key={activeProduct.eye}
+            key={activeProduct?.eye}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.35 }}
             className="relative z-20 mb-5 text-[10px] uppercase tracking-[0.3em] text-deepPurple sm:text-xs"
           >
-            {activeProduct.eye}
+            From the hills
+            {activeProduct?.eye}
           </motion.p>
         </AnimatePresence>
 
         {/* Hero Title */}
         <div className="relative z-[5]">
           <motion.h1
-            key={activeProduct._id}
+            key={activeProduct?._id}
             className="header text-4xl font-semibold leading-[1.08] tracking-tight text-start text-deepPurple dark:text-lightCream sm:text-6xl lg:text-7xl "
             style={{ y: titleY }}
           >

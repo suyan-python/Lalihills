@@ -195,7 +195,7 @@ function TeaProductCard({ product, index }) {
         <div className="pointer-events-none absolute -bottom-12 -left-8 z-[2] h-40 w-40 rounded-full border border-white/35" /> */}
 
           {/* Hover arrow */}
-          <span className="absolute bottom-3 right-3 z-[3] grid h-9 w-9 place-items-center rounded-full bg-white/75 text-[#49345E] opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100">
+          <span className="absolute bottom-3 right-3  grid h-9 w-9 place-items-center rounded-full bg-white/75 text-[#49345E] opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100">
             <ArrowUpRight size={17} />
           </span>
         </div>

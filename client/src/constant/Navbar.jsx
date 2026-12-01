@@ -253,7 +253,7 @@ const Navbar = () => {
         style={{ pointerEvents: isNavbarHidden ? "none" : "auto" }}
         className="fixed inset-x-0 top-0 z-[100]"
       >
-        <div className="relative flex h-[4rem] w-full items-center justify-between border-b border-[#D7C8E4] bg-[#F8F4FB]/95 px-5 text-[#40344D] shadow-[0_4px_18px_rgba(64,52,77,0.05)] sm:h-[4.75rem] sm:px-8 lg:px-12">
+        <div className="relative flex h-[4rem] w-full items-center justify-between  bg-lightCream px-5 text-[#40344D] sm:h-[4.75rem] sm:px-8 lg:px-12">
           {/* LEFT COLLECTION NAVIGATION */}
           <nav className="hidden items-center gap-8 md:flex">
             {[
@@ -264,7 +264,7 @@ const Navbar = () => {
               <Link
                 key={item.label}
                 to={item.href}
-                className="header group relative py-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-darkPurple transition-colors duration-200 hover:text-[#795A9C]"
+                className="header group relative py-2 text-[12px] font-bold uppercase tracking-[0.2em] text-darkPurple transition-colors duration-200 hover:text-[#795A9C]"
               >
                 {item.label}
 

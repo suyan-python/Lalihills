@@ -57,7 +57,7 @@ export const coffeeProducts = [
     shortDescription2:
       "“Stay up with me a while. The best things come slow, in the dark.” — Jhakri",
     icon: jhakri,
-    background: "bg-[#252522]",
+    background: "bg-[#2E3550]",
     text: "text-[#E8E4DB]",
     accent: "#A18B70",
     hillColors: ["#514B42", "#3C3832", "#2C2925", "#1B1A18"],
@@ -224,7 +224,7 @@ export const coffeeProducts = [
       "“Come, this is the cup we share when everyone is home.” — Maruni",
     category: "coffee",
     icon: maruni,
-    background: "bg-[#30241F]",
+    background: "bg-[#D9952B]",
     text: "text-[#F0E3D3]",
     accent: "#C08B61",
     hillColors: ["#5A4035", "#453027", "#30221D", "#211815"],
@@ -386,7 +386,7 @@ export const coffeeProducts = [
     shortDescription2:
       "“Start where I start — a bright cup, before the day wakes up.” — Muuiya",
     icon: muuiya,
-    background: "bg-[#F1E7FA]",
+    background: "bg-[#E8B4AE]",
     text: "text-[#49345E]",
     accent: "#B58AD9",
     hillColors: ["#E8D8F5", "#D8BEEB", "#C19DDE", "#A77CCB"],
@@ -558,7 +558,7 @@ export const teaProducts = [
     shortDescription2:
       "“Bold, and in no hurry — pour, and take your time.” — Raani",
     icon: raani,
-    background: "bg-[#30202B]",
+    background: "bg-[#2F4A3A]",
     text: "text-[#F0DDE7]",
     accent: "#C18A9F",
     hillColors: ["#654052", "#4D3042", "#382330", "#241720"],
@@ -709,7 +709,7 @@ export const teaProducts = [
     shortDescription2:
       "“A little patience brings the softest flavours forward.” — Ani",
     icon: kala,
-    background: "bg-[#E9EDFF]",
+    background: "bg-[#A9B8C2]",
     text: "text-[#35416A]",
     accent: "#929FE0",
     hillColors: ["#DCE3FF", "#C5D0FA", "#A7B6ED", "#8799D8"],
@@ -860,7 +860,7 @@ export const teaProducts = [
     shortDescription2:
       "“Sit a moment. A clear cup, and the day goes quiet.” — Kala",
     icon: tea1,
-    background: "bg-[#E7E4D9]",
+    background: "bg-[#B0673A]",
     text: "text-[#3F4038]",
     accent: "#A79A77",
     hillColors: ["#DEDACB", "#C9C1AA", "#AFA486", "#8E846B"],
@@ -1010,12 +1010,19 @@ export const teaProducts = [
     description2: "Herbal Tea",
     shortDescription2: "“Take a moment for a quiet cup.” — Vaidya",
     icon: vaidya,
-    background: "bg-[#E8EFE5]",
+    background: "bg-[#8FA37F]",
     text: "text-[#354537]",
     accent: "#79916D",
     hillColors: ["#DCE8D8", "#BFCFB8", "#98AE8C", "#6F8B69"],
 
+    caffeine: "medium",
+    oxidation: 3,
+    profile: 5,
+
     teaType: "Herbal Tea",
+
+    altitude: "2,000–2,400 m",
+    origin: "Ilam, Nepal",
 
     price: 1450,
     sizeOptions: [
@@ -1029,8 +1036,105 @@ export const teaProducts = [
     description: "Product-specific tasting and origin details are coming soon.",
     shortDescription: "An herbal tea; more details coming soon.",
 
+    aroma: ["white flowers", "honey", "fresh herbs"],
+    flavors: ["Honey", "White Flowers", "Stone Fruit"],
+
+    info: {
+      origin: {
+        value: "Ilam, Nepal",
+        blurb:
+          "Grown in the higher reaches of Ilam, where cool mountain conditions encourage slow development of the finest young buds.",
+      },
+
+      altitude: {
+        value: "2,000–2,400 m",
+        blurb:
+          "The higher elevation and cooler climate contribute to slower leaf growth and a more delicate, aromatic cup.",
+      },
+
+      process: {
+        value: "Delicately processed",
+        blurb:
+          "Young buds and leaves are handled gently to preserve their natural sweetness, floral aromas, and silky texture.",
+      },
+
+      variety: {
+        value: "Camellia sinensis",
+        blurb:
+          "Produced from carefully selected young leaves and buds of the Camellia sinensis tea plant.",
+      },
+
+      harvest: {
+        value: "Young buds",
+        blurb:
+          "Collected from tender buds and young leaves prized for their delicate texture and concentrated character.",
+      },
+
+      oxidation: {
+        value: "Very low",
+        blurb:
+          "Minimal oxidation preserves the tea's delicate aroma, natural sweetness, and bright character.",
+      },
+    },
+
+    rating: 4.9,
+    reviews: 18,
+
     available: true,
     instock: true,
     discount: false,
+
+    faqs: [
+      {
+        question: "What makes Silver Tips different?",
+        answer:
+          "Silver Tips is made from young buds and tender leaves, giving it a softer body, delicate floral character, and naturally sweet finish.",
+      },
+      {
+        question: "How should I brew this tea?",
+        answer:
+          "Use around 3g of tea per 250ml of water at approximately 85°C. Steep for 2–3 minutes for the best balance.",
+      },
+      {
+        question: "Can I steep the leaves more than once?",
+        answer:
+          "Yes. Silver Tips is well suited to multiple infusions, with later steeps often becoming softer and more aromatic.",
+      },
+      {
+        question: "How should I store the tea?",
+        answer:
+          "Store it airtight and keep it away from direct sunlight, moisture, heat, and strong-smelling foods.",
+      },
+    ],
+
+    ritual: {
+      type: "steeping",
+      method: "Steeping ritual",
+      dose: "3g",
+      doseLabel: "Leaf",
+      water: "250ml",
+      waterLabel: "Water",
+      temperature: "85°C",
+
+      methods: {
+        western: {
+          label: "Western",
+          steeps: [
+            { number: 1, duration: 180 },
+            { number: 2, duration: 240 },
+            { number: 3, duration: 300 },
+          ],
+        },
+
+        gongfu: {
+          label: "Gongfu",
+          steeps: [
+            { number: 1, duration: 25 },
+            { number: 2, duration: 40 },
+            { number: 3, duration: 60 },
+          ],
+        },
+      },
+    },
   },
 ];
