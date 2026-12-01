@@ -1,12 +1,13 @@
-import React from "react";
 import { motion } from "framer-motion";
 import jhakri from "../../assets/characters/characters/jhakri.png"; // adjust path\
 
 import story from "/videos/story.mp4";
 
 import { coffeeProducts, teaProducts } from "../../data/products";
+import useDisableAmbientMotion from "../../utils/useDisableAmbientMotion";
 
 const WhereItBegins = () => {
+  const disableAmbientMotion = useDisableAmbientMotion();
   const jhakriCharacter = [...coffeeProducts, ...teaProducts].find(
     (product) => product.characterImage === jhakri,
   );
@@ -27,20 +28,23 @@ const WhereItBegins = () => {
               <motion.img
                 src={jhakri}
                 alt={jhakriCharacter?.name || "Jhakri"}
+                loading="lazy"
+                decoding="async"
                 className="h-52 w-52 object-contain md:h-72 md:w-72"
-                relative
-                z-10
-                h-52
-                w-52
-                md:h-72
-                md:w-72
-                shrink-0
-                animate={{ y: [0, -7, 0], rotate: [0, 2, 0] }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                animate={
+                  disableAmbientMotion
+                    ? undefined
+                    : { y: [0, -7, 0], rotate: [0, 2, 0] }
+                }
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                }
               />
 
               <span className="mt-2 rounded-full border border-[#D7C8E4] bg-[#F8F4FB] px-4 py-1 text-[9px] font-bold uppercase tracking-[0.15em] text-[#795A9C]">
@@ -103,7 +107,7 @@ const WhereItBegins = () => {
                 loop
                 playsInline
                 controls
-                autoPlay
+                preload="none"
               />
 
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />

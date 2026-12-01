@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Mail, Sparkles } from "lucide-react";
 import { coffeeProducts, teaProducts } from "../../data/products";
+import useDisableAmbientMotion from "../../utils/useDisableAmbientMotion";
 
 const newsletterCharacters = [...coffeeProducts, ...teaProducts]
   .filter(
@@ -16,6 +17,7 @@ const newsletterCharacters = [...coffeeProducts, ...teaProducts]
 export default function NewsLetter() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle");
+  const disableAmbientMotion = useDisableAmbientMotion();
 
   // Connect your own backend API here in the future.
   const handleSubscribe = async (event) => {
@@ -85,13 +87,23 @@ export default function NewsLetter() {
               <motion.img
                 src={newsletterCharacters[1]?.characterImage}
                 alt={newsletterCharacters[1]?.name || "Laali Hills character"}
+                loading="lazy"
+                decoding="async"
                 className="h-36 w-full max-w-[170px] object-contain drop-shadow-[0_8px_12px_rgba(64,52,77,0.12)] sm:h-48 lg:h-56"
-                animate={{ y: [0, -7, 0], rotate: [0, 2, 0] }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                animate={
+                  disableAmbientMotion
+                    ? undefined
+                    : { y: [0, -7, 0], rotate: [0, 2, 0] }
+                }
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                }
               />
 
               <span className="mt-2 rounded-full border border-[#D7C8E4] bg-[#F8F4FB]/80 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#795A9C]">
@@ -178,13 +190,23 @@ export default function NewsLetter() {
               <motion.img
                 src={newsletterCharacters[0]?.characterImage}
                 alt={newsletterCharacters[0]?.name || "Laali Hills character"}
+                loading="lazy"
+                decoding="async"
                 className="h-36 w-full max-w-[170px] object-contain drop-shadow-[0_8px_12px_rgba(64,52,77,0.12)] sm:h-48 lg:h-56"
-                animate={{ y: [0, -6, 0], rotate: [0, -2, 0] }}
-                transition={{
-                  duration: 4.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                animate={
+                  disableAmbientMotion
+                    ? undefined
+                    : { y: [0, -6, 0], rotate: [0, -2, 0] }
+                }
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        duration: 4.5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                }
               />
 
               <span className="mt-2 rounded-full border border-[#D7C8E4] bg-[#F8F4FB]/80 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-[#795A9C]">

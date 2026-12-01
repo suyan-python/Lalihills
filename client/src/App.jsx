@@ -1,33 +1,34 @@
-import { Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Landing from "./pages/home/HeroLanding";
 import MainLayout from "./layouts/MainLayout";
-import Support from "./pages/contact/Support";
-import About from "./pages/about/About";
-import Coffee from "./pages/shop/Coffee";
-import Tea from "./pages/shop/Tea";
-import Shop from "./pages/shop/Shop";
 import ScrollManager from "./components/ScrollManager";
-import ProductDetails from "./pages/shop/ProductDetails";
 import { coffeeProducts, teaProducts } from "./data/products";
 import CartDrawer from "./layouts/CartDrawer";
 import FloatingCartButton from "./layouts/FloatingCartButton";
-import Checkout from "./pages/checkout/Checkout";
-import NotFound from "./components/NotFound";
 import CanonicalUrl from "./components/CanonicalUrl";
-import HelpMeChoose from "./components/HelpMeChoose";
 import PageViewTracker from "./components/PageViewTracker";
 import SmoothScroll from "./components/SmoothScroll";
-import Trending from "./pages/trending/Trending";
-import TopTrending from "./pages/trending/TopTrending";
-import NewestTrending from "./pages/trending/NewestTrending";
-import HotTrending from "./pages/trending/HotTrending";
-import Explore from "./pages/explore/Explore";
-import NewProductDetails from "./pages/shop/ProductDetailsLeft";
-import ProductDetailsLeft from "./pages/shop/ProductDetailsLeft";
-import SocialsLanding from "./pages/socials/SocialsLanding";
-import LaaliCollectionsShowcase from "./pages/home/Example";
+
+const Landing = lazy(() => import("./pages/home/HeroLanding"));
+const Support = lazy(() => import("./pages/contact/Support"));
+const About = lazy(() => import("./pages/about/About"));
+const Coffee = lazy(() => import("./pages/shop/Coffee"));
+const Tea = lazy(() => import("./pages/shop/Tea"));
+const Shop = lazy(() => import("./pages/shop/Shop"));
+const ProductDetails = lazy(() => import("./pages/shop/ProductDetails"));
+const ProductDetailsLeft = lazy(() =>
+  import("./pages/shop/ProductDetailsLeft"),
+);
+const Checkout = lazy(() => import("./pages/checkout/Checkout"));
+const NotFound = lazy(() => import("./components/NotFound"));
+const HelpMeChoose = lazy(() => import("./components/HelpMeChoose"));
+const Trending = lazy(() => import("./pages/trending/Trending"));
+const TopTrending = lazy(() => import("./pages/trending/TopTrending"));
+const NewestTrending = lazy(() => import("./pages/trending/NewestTrending"));
+const HotTrending = lazy(() => import("./pages/trending/HotTrending"));
+const Explore = lazy(() => import("./pages/explore/Explore"));
+const SocialsLanding = lazy(() => import("./pages/socials/SocialsLanding"));
 
 function App() {
   const allProducts = [...coffeeProducts, ...teaProducts];

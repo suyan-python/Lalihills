@@ -38,7 +38,6 @@ const SmartVideo = ({ src, poster, className, priority = false, ...props }) => {
   return (
     <video
       ref={videoRef}
-      autoPlay
       muted
       loop
       playsInline

@@ -11,6 +11,7 @@ import { AnimatePresence } from "framer-motion";
 import { Plus, Minus, ShoppingBag } from "lucide-react";
 
 import { useCart } from "../../layouts/CartContext";
+import useDisableAmbientMotion from "../../utils/useDisableAmbientMotion";
 
 const cardAccents = [
   {
@@ -59,6 +60,7 @@ const coffeecoffeeProducts = coffeeProducts.filter(
 function CoffeeProductCard({ product, index }) {
   const palette = cardAccents[index % cardAccents.length];
   const productLink = `/shop/coffee/${product.slug}`;
+  const disableAmbientMotion = useDisableAmbientMotion();
 
   const { addToCart, setIsCartOpen } = useCart();
 
@@ -148,16 +150,26 @@ function CoffeeProductCard({ product, index }) {
               <motion.img
                 src={product.characterImage}
                 alt={`${product.name} character`}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-contain drop-shadow-[0_5px_8px_rgba(55,39,68,0.18)]"
-                animate={{
-                  y: [0, -5, 0, -3, 0],
-                  rotate: [0, 2, 0, -2, 0],
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                animate={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        y: [0, -5, 0, -3, 0],
+                        rotate: [0, 2, 0, -2, 0],
+                      }
+                }
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        duration: 5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                }
               />
             </motion.div>
           )}
@@ -411,6 +423,8 @@ export default function CoffeeFamilySection({
   description = "Each coffee is one of us. We grew up on these slopes; now we come to say hello.",
   viewAllLink = "/shop/coffee",
 }) {
+  const disableAmbientMotion = useDisableAmbientMotion();
+
   return (
     <section className="relative overflow-hidden bg-[#ECE6F4] px-4 py-10 text-[#40344D] sm:px-6 sm:py-14 lg:px-10 lg:py-16">
       <div className="relative mx-auto max-w-7xl">
@@ -468,16 +482,24 @@ export default function CoffeeFamilySection({
                 src={muuiya}
                 alt="Muuiya"
                 className="h-full w-full object-contain drop-shadow-[0_12px_15px_rgba(75,48,100,0.15)] "
-                animate={{
-                  y: [0, -9, 0, -5, 0],
-                  rotate: [0, 2, 0, -2, 0],
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 0.9,
-                }}
+                animate={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        y: [0, -9, 0, -5, 0],
+                        rotate: [0, 2, 0, -2, 0],
+                      }
+                }
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        duration: 5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: 0.9,
+                      }
+                }
               />
 
               {/* Character name */}

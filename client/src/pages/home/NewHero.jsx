@@ -7,7 +7,7 @@ import { coffeeProducts, teaProducts } from "../../data/products";
 
 import { useScroll, useTransform, useReducedMotion } from "framer-motion";
 
-import background from "../../assets/landscape/img3.png";
+import background from "../../assets/landscape/img3.webp";
 
 const products = [...coffeeProducts, ...teaProducts];
 const characterPositions = [
@@ -106,99 +106,90 @@ export default function NewHero() {
       </div>
 
       {/* Character gallery */}
-      <div className="pointer-events-none absolute inset-0 z-20">
+      <div className="pointer-events-none absolute inset-0 z-40">
         <AnimatePresence initial={false}>
           {products.map((product, index) => {
             if (index !== activeIndex) return null;
 
-          const isActive = index === activeIndex;
-          const position = characterPositions[index];
-          const bubbleOnRight = position.bubbleSide === "right";
+            const position = characterPositions[index];
+            const bubbleOnRight = position.bubbleSide === "right";
 
-          return (
-            <motion.button
-              key={product._id}
-              type="button"
-              aria-label={`Select ${product.name}`}
-              aria-pressed={isActive}
-              onMouseEnter={() => selectProduct(index)}
-              onFocus={() => selectProduct(index)}
-              onClick={() => selectProduct(index)}
-              onMouseLeave={clearProductSelection}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) {
-                  clearProductSelection();
-                }
-              }}
-              className={`pointer-events-auto absolute h-32 w-24 appearance-none border-0 bg-transparent p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2 sm:h-48 sm:w-40 lg:h-52 lg:w-52 ${position.className}`}
-              style={{ zIndex: 20 }}
-              initial={{ opacity: 0, scale: 0.88 }}
-              animate={{
-                opacity: 1,
-                scale: 1.12,
-              }}
-              exit={{ opacity: 0, scale: 0.88 }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-            >
-              <motion.img
-                src={product.characterImage}
-                alt=""
-                className="h-full w-full object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.2)] "
-                animate={
-                  reduceMotion
-                    ? {}
-                    : { y: [0, -6, 0], rotate: [0, 1, 0, -1, 0] }
-                }
-                transition={{
-                  duration: 4.5 + index * 0.35,
-                  repeat: reduceMotion ? 0 : Infinity,
-                  ease: "easeInOut",
-                  delay: index * 0.2,
+            return (
+              <motion.button
+                key={product._id}
+                type="button"
+                aria-label={`Select ${product.name}`}
+                aria-pressed="true"
+                onMouseEnter={() => selectProduct(index)}
+                onFocus={() => selectProduct(index)}
+                onClick={() => selectProduct(index)}
+                onMouseLeave={clearProductSelection}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    clearProductSelection();
+                  }
                 }}
-              />
+                className={`pointer-events-auto absolute h-32 w-24 appearance-none border-0 bg-transparent p-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red focus-visible:ring-offset-2 sm:h-48 sm:w-40 lg:h-52 lg:w-52 ${position.className}`}
+                style={{ zIndex: 20 }}
+                initial={{ opacity: 0, scale: 0.88 }}
+                animate={{ opacity: 1, scale: 1.12 }}
+                exit={{ opacity: 0, scale: 0.88 }}
+                transition={{ duration: 0.45, ease: "easeOut" }}
+              >
+                <motion.img
+                  src={product.characterImage}
+                  alt=""
+                  className="h-full w-full object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.2)] "
+                  animate={
+                    reduceMotion
+                      ? {}
+                      : { y: [0, -6, 0], rotate: [0, 1, 0, -1, 0] }
+                  }
+                  transition={{
+                    duration: 4.5 + index * 0.35,
+                    repeat: reduceMotion ? 0 : Infinity,
+                    ease: "easeInOut",
+                    delay: index * 0.2,
+                  }}
+                />
 
-              <AnimatePresence mode="wait">
-                {isActive && (
-                  <motion.div
-                    key={product._id}
-                    initial={{ opacity: 0, scale: 0.9, y: 6 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.94, y: 4 }}
-                    transition={{ duration: 0.25 }}
-                    className={`absolute top-[18%] w-[min(42vw,10rem)] rounded-2xl border bg-white p-3 text-left shadow-xl shadow-deepPurple/15 backdrop-blur-md sm:top-[24%] sm:w-56 sm:p-4 ${
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9, y: 6 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.94, y: 4 }}
+                  transition={{ duration: 0.25 }}
+                  className={`absolute top-[18%] w-[min(42vw,10rem)] rounded-2xl border bg-white p-3 text-left shadow-xl shadow-deepPurple/15 backdrop-blur-md sm:top-[24%] sm:w-56 sm:p-4 ${
+                    bubbleOnRight
+                      ? "left-full ml-2 rounded-tl-none"
+                      : "right-full mr-2 rounded-tr-none"
+                  }`}
+                  style={{ borderColor: `${product.accent}99` }}
+                  role="status"
+                  aria-live="polite"
+                >
+                  <span
+                    className={`absolute top-3 h-3 w-3 rotate-45 bg-white ${
                       bubbleOnRight
-                        ? "left-full ml-2 rounded-tl-none"
-                        : "right-full mr-2 rounded-tr-none"
+                        ? "-left-1.5 border-b border-l"
+                        : "-right-1.5 border-r border-t"
                     }`}
-                    style={{ borderColor: `${product.accent}99` }}
-                    role="status"
-                    aria-live="polite"
+                    style={{
+                      borderColor: `${product.accent}99`,
+                    }}
+                  />
+                  <span
+                    className="mb-1 flex items-center gap-1 text-[8px] font-semibold uppercase tracking-[0.16em] sm:text-[9px]"
+                    style={{ color: product.accent }}
                   >
-                    <span
-                      className={`absolute top-3 h-3 w-3 rotate-45 bg-white ${
-                        bubbleOnRight
-                          ? "-left-1.5 border-b border-l"
-                          : "-right-1.5 border-r border-t"
-                      }`}
-                      style={{
-                        borderColor: `${product.accent}99`,
-                      }}
-                    />
-                    <span
-                      className="mb-1 flex items-center gap-1 text-[8px] font-semibold uppercase tracking-[0.16em] sm:text-[9px]"
-                      style={{ color: product.accent }}
-                    >
-                      <Quote size={11} aria-hidden="true" />
-                      {product.name}
-                    </span>
-                    <p className="text-[9px] leading-relaxed text-deepPurple sm:text-xs">
-                      {product.shortDescription2}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.button>
-          );
+                    <Quote size={11} aria-hidden="true" />
+                    {product.name}
+                  </span>
+                  <p className="text-[9px] leading-relaxed text-deepPurple sm:text-xs">
+                    {product.shortDescription2}
+                  </p>
+                </motion.div>
+              </motion.button>
+            );
           })}
         </AnimatePresence>
       </div>
@@ -277,7 +268,7 @@ export default function NewHero() {
 
         {/* Character Selector */}
         <div
-          className="relative z-20 mt-12 grid w-full max-w-5xl grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 "
+          className="relative z-30 mt-12 grid w-full max-w-5xl grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 "
           onMouseLeave={clearProductSelection}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
@@ -299,7 +290,7 @@ export default function NewHero() {
                 whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.97 }}
                 transition={{ duration: 0.3 }}
-                className={`group relative flex max-h-[70px] items-center gap-2 overflow-hidden rounded-full border p-2 text-left bg-darkPurple/25 backdrop-blur-xs sm:max-h-[80px] sm:gap-3 sm:p-3 ${
+                className={`group relative flex max-h-[70px] items-center gap-2 overflow-hidden rounded-full border p-2 text-left bg-darkPurple/50 backdrop-blur-xs sm:max-h-[80px] sm:gap-3 sm:p-3 ${
                   isActive
                     ? "shadow-[0_8px_30px_rgba(180,145,210,0.16)] border-purple"
                     : "border-deepPurple/40"
@@ -315,11 +306,13 @@ export default function NewHero() {
                 )}
 
                 {/* Character Image */}
-                <div className="relative z-[1] flex h-14 w-10 shrink-0 items-center justify-center sm:h-16 sm:w-14 bg-deepPurple/15 rounded-full overflow-hidden">
+                <div className="relative z-[30] flex h-14 w-10 shrink-0 items-center justify-center sm:h-16 sm:w-14 bg-darkPurple/15 rounded-full overflow-hidden">
                   {product.characterImage && (
                     <motion.img
                       src={product.characterImage}
                       alt={`${product.name} character`}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-contain drop-shadow-[0_4px_7px_rgba(0,0,0,0.25)]"
                       animate={
                         isActive
@@ -348,7 +341,7 @@ export default function NewHero() {
                 </div>
 
                 {/* Character Details */}
-                <div className="relative z-[1] min-w-0 flex-1">
+                <div className="relative  min-w-0 flex-1">
                   <p
                     className={`truncate header text-xs font-semibold tracking-wide transition-colors sm:text-sm text-purple `}
                   >

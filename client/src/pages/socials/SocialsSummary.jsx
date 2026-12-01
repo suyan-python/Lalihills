@@ -1,17 +1,9 @@
-import React from "react";
-import {
-  Flame,
-  ArrowUpRight,
-  Play,
-  Heart,
-  MessageCircle,
-  Coffee,
-  Leaf,
-} from "lucide-react";
+import { Coffee, Flame, Play } from "lucide-react";
 
 import Button from "../../components/Button";
 import { coffeeProducts, teaProducts } from "../../data/products";
 import { motion } from "framer-motion";
+import useDisableAmbientMotion from "../../utils/useDisableAmbientMotion";
 
 const socialCharacters = [...coffeeProducts, ...teaProducts].filter(
   (product, index, array) =>
@@ -21,34 +13,9 @@ const socialCharacters = [...coffeeProducts, ...teaProducts].filter(
     ) === index,
 );
 
-const socialPosts = [
-  {
-    category: "ORIGINS",
-    title: "Rooted in the hills.",
-    image:
-      "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=700&q=85",
-    className: "col-span-1 row-span-2",
-    type: "story",
-  },
-  {
-    category: "COFFEE RITUALS",
-    title: "A slower kind of morning.",
-    image:
-      "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=85",
-    className: "col-span-1",
-    type: "reel",
-  },
-  {
-    category: "OUR PEOPLE",
-    title: "Good things grow together.",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=85",
-    className: "col-span-1",
-    type: "story",
-  },
-];
-
 const SocialsSummary = () => {
+  const disableAmbientMotion = useDisableAmbientMotion();
+
   return (
     <section className="relative overflow-hidden bg-purple px-5 py-12 text-ink transition-colors duration-300 dark:bg-ink dark:text-lightCream sm:px-10 sm:py-14 lg:px-16">
       <div className="relative mx-auto max-w-7xl">
@@ -163,28 +130,52 @@ const SocialsSummary = () => {
             {/* Floating social icons */}
             <motion.div
               className="absolute left-[15%] top-[25%] z-10 flex h-10 w-10 items-center justify-center rounded-2xl border border-white/80 bg-white/80 text-[#D94A83] shadow-lg backdrop-blur-md sm:left-[18%] sm:h-12 sm:w-12"
-              animate={{ y: [0, -9, 0], rotate: [-6, 5, -6] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              animate={
+                disableAmbientMotion
+                  ? undefined
+                  : { y: [0, -9, 0], rotate: [-6, 5, -6] }
+              }
+              transition={
+                disableAmbientMotion
+                  ? undefined
+                  : { duration: 4, repeat: Infinity, ease: "easeInOut" }
+              }
             >
               <Flame size={21} />
             </motion.div>
 
             <motion.div
               className="absolute right-[15%] top-[15%] z-10 flex h-10 w-10 items-center justify-center rounded-2xl border border-white/80 bg-white/80 text-[#E53935] shadow-lg backdrop-blur-md sm:right-[19%] sm:h-12 sm:w-12"
-              animate={{ y: [0, 10, 0], rotate: [5, -5, 5] }}
-              transition={{
-                duration: 4.5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+              animate={
+                disableAmbientMotion
+                  ? undefined
+                  : { y: [0, 10, 0], rotate: [5, -5, 5] }
+              }
+              transition={
+                disableAmbientMotion
+                  ? undefined
+                  : {
+                      duration: 4.5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }
+              }
             >
               <Play size={20} />
             </motion.div>
 
             <motion.span
               className="absolute left-[50%] bottom-[30%] text-xl text-[#8C6BAA]"
-              animate={{ scale: [0.8, 1.2, 0.8], rotate: [0, 90, 0] }}
-              transition={{ duration: 3, repeat: Infinity }}
+              animate={
+                disableAmbientMotion
+                  ? undefined
+                  : { scale: [0.8, 1.2, 0.8], rotate: [0, 90, 0] }
+              }
+              transition={
+                disableAmbientMotion
+                  ? undefined
+                  : { duration: 3, repeat: Infinity }
+              }
             >
               ✦
             </motion.span>
@@ -240,14 +231,22 @@ const SocialsSummary = () => {
                   <motion.img
                     src={character.characterImage}
                     alt={`${character.name} character`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-[145px] w-[125px] object-contain drop-shadow-[0_10px_15px_rgba(64,52,77,0.18)] sm:h-[205px] sm:w-[175px]"
-                    animate={{ y: [0, -7, 0] }}
-                    transition={{
-                      duration: 4 + index * 0.5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                      delay: index * 0.4,
-                    }}
+                    animate={
+                      disableAmbientMotion ? undefined : { y: [0, -7, 0] }
+                    }
+                    transition={
+                      disableAmbientMotion
+                        ? undefined
+                        : {
+                            duration: 4 + index * 0.5,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                            delay: index * 0.4,
+                          }
+                    }
                   />
 
                   <span className="mt-1 rounded-full border border-[#D7C8E4] bg-white/75 px-3 py-1 text-[8px] font-bold uppercase tracking-[0.15em] text-[#766A80] shadow-sm sm:text-[9px]">

@@ -3,9 +3,11 @@ import Lenis from "lenis";
 
 const SmoothScroll = () => {
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const prefersNativeScroll = window.matchMedia(
+      "(prefers-reduced-motion: reduce), (pointer: coarse)",
+    );
 
-    if (reducedMotion.matches) return undefined;
+    if (prefersNativeScroll.matches) return undefined;
 
     const lenis = new Lenis({
       autoRaf: false,

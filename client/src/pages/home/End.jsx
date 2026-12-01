@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, CircleDot, Sparkles, Star } from "lucide-react";
+import { CircleDot, Sparkles, Star } from "lucide-react";
 
 import { coffeeProducts, teaProducts } from "../../data/products";
 import gift from "../../assets/characters/characters/vaidya.png";
@@ -7,6 +7,7 @@ import gift2 from "../../assets/characters/characters/muuiya.png";
 import Button from "../../components/Button";
 
 import pattern from "../../assets/pattern/pattern1.png";
+import useDisableAmbientMotion from "../../utils/useDisableAmbientMotion";
 
 const getCharacters = (products) =>
   products.filter(
@@ -16,15 +17,6 @@ const getCharacters = (products) =>
         (item) => item.characterImage === product.characterImage,
       ) === index,
   );
-
-const characterPositions = [
-  "left-[3%] top-[12%]",
-  "left-[17%] bottom-[2%]",
-  "right-[17%] top-[4%]",
-  "right-[3%] bottom-[3%]",
-  "left-[42%] top-[1%]",
-  "right-[42%] bottom-[0%]",
-];
 
 const CollectionPanel = ({ title, subtitle, link, products, type }) => {
   const characters = getCharacters(products);
@@ -138,6 +130,8 @@ const CollectionPanel = ({ title, subtitle, link, products, type }) => {
 };
 
 const End = () => {
+  const disableAmbientMotion = useDisableAmbientMotion();
+
   return (
     <section className="bg-purple px-4 py-16 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-7xl">
@@ -220,24 +214,48 @@ const End = () => {
           {/* FLOATING DETAILS */}
           <motion.div
             className="pointer-events-none absolute left-[45%] top-[15%] text-[#F6C9BC]/80"
-            animate={{ y: [0, -10, 0], rotate: [0, 12, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+            animate={
+              disableAmbientMotion
+                ? undefined
+                : { y: [0, -10, 0], rotate: [0, 12, 0] }
+            }
+            transition={
+              disableAmbientMotion
+                ? undefined
+                : { duration: 5, repeat: Infinity, ease: "easeInOut" }
+            }
           >
             <Sparkles size={22} strokeWidth={1.5} />
           </motion.div>
 
           <motion.div
             className="pointer-events-none absolute bottom-[15%] left-[8%] text-[#F6C9BC]/70"
-            animate={{ y: [0, 9, 0], rotate: [0, -15, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            animate={
+              disableAmbientMotion
+                ? undefined
+                : { y: [0, 9, 0], rotate: [0, -15, 0] }
+            }
+            transition={
+              disableAmbientMotion
+                ? undefined
+                : { duration: 4, repeat: Infinity, ease: "easeInOut" }
+            }
           >
             <Star size={17} strokeWidth={1.5} />
           </motion.div>
 
           <motion.div
             className="pointer-events-none absolute right-[38%] top-[70%] text-[#FFE5DF]/80"
-            animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+            animate={
+              disableAmbientMotion
+                ? undefined
+                : { scale: [1, 1.2, 1], rotate: [0, 90, 0] }
+            }
+            transition={
+              disableAmbientMotion
+                ? undefined
+                : { duration: 6, repeat: Infinity, ease: "easeInOut" }
+            }
           >
             <CircleDot size={20} strokeWidth={1.5} />
           </motion.div>
@@ -283,8 +301,12 @@ const End = () => {
               {/* OUTER RING */}
               <motion.div
                 className="absolute h-52 w-52 rounded-full border border-dashed border-[#FFE5DF]/35 sm:h-72 sm:w-72"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+                animate={disableAmbientMotion ? undefined : { rotate: 360 }}
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : { duration: 45, repeat: Infinity, ease: "linear" }
+                }
               />
 
               {/* INNER RING */}
@@ -301,40 +323,80 @@ const End = () => {
                 src={gift}
                 alt="Laali Hills gift collection"
                 className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_30px_rgba(55,0,10,0.35)]"
-                animate={{
-                  y: [0, -9, 0],
-                  rotate: [0, 1.5, 0, -1.5, 0],
-                }}
+                animate={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        y: [0, -9, 0],
+                        rotate: [0, 1.5, 0, -1.5, 0],
+                      }
+                }
                 whileHover={{ scale: 1.06 }}
-                transition={{
-                  y: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
-                  rotate: { duration: 5, repeat: Infinity, ease: "easeInOut" },
-                }}
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        y: {
+                          duration: 4.5,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        },
+                        rotate: {
+                          duration: 5,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        },
+                      }
+                }
               />
               <motion.img
                 src={gift2}
                 alt="Laali Hills gift collection"
                 className="relative z-10 h-full w-full object-contain drop-shadow-[0_20px_30px_rgba(55,0,10,0.35)]"
-                animate={{
-                  y: [0, -9, 0],
-                  rotate: [0, 1.5, 0, -1.5, 0],
-                }}
+                animate={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        y: [0, -9, 0],
+                        rotate: [0, 1.5, 0, -1.5, 0],
+                      }
+                }
                 whileHover={{ scale: 1.06 }}
-                transition={{
-                  y: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
-                  rotate: { duration: 5, repeat: Infinity, ease: "easeInOut" },
-                }}
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        y: {
+                          duration: 4.5,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        },
+                        rotate: {
+                          duration: 5,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        },
+                      }
+                }
               />
 
               {/* SPARKLE */}
               <motion.span
                 className="absolute right-[8%] top-[12%] z-20 text-3xl text-[#FFE5DF]"
-                animate={{ rotate: 180, scale: [1, 1.3, 1] }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+                animate={
+                  disableAmbientMotion
+                    ? undefined
+                    : { rotate: 180, scale: [1, 1.3, 1] }
+                }
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        duration: 4,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }
+                }
               >
                 ✳
               </motion.span>

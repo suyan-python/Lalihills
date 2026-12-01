@@ -1,7 +1,6 @@
 import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaTiktok } from "react-icons/fa";
 import logo from "../assets/logo/logo6.svg";
-import logo2 from "../assets/logo/logo7.svg";
 import logo3 from "../assets/logo/logo8.svg";
 
 const Footer = () => {
@@ -225,7 +224,7 @@ const Footer = () => {
 
           {/* BRAND SIGNATURE */}
           <div className="pointer-events-none select-none pt-12 sm:pt-16">
-            <img src={logo3} alt="" srcset="" />
+            <img src={logo3} alt="" />
           </div>
         </div>
       </section>

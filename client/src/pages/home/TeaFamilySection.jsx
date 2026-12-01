@@ -8,6 +8,7 @@ import { AnimatePresence } from "framer-motion";
 import { Minus, Plus, ShoppingBag, X, MapPin } from "lucide-react";
 
 import { useCart } from "../../layouts/CartContext";
+import useDisableAmbientMotion from "../../utils/useDisableAmbientMotion";
 
 import { teaProducts, coffeeProducts } from "../../data/products";
 import raani from "../../assets/characters/characters/raani.png";
@@ -54,6 +55,7 @@ const cardAccents = [
 function TeaProductCard({ product, index }) {
   const palette = cardAccents[index % cardAccents.length];
   const productLink = `/shop/tea/${product.slug}`;
+  const disableAmbientMotion = useDisableAmbientMotion();
 
   const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
@@ -163,16 +165,26 @@ function TeaProductCard({ product, index }) {
             <motion.img
               src={product.characterImage}
               alt={`${product.name} character`}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-contain drop-shadow-[0_5px_8px_rgba(55,39,68,0.18)]"
-              animate={{
-                y: [0, -5, 0, -3, 0],
-                rotate: [0, 2, 0, -2, 0],
-              }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+              animate={
+                disableAmbientMotion
+                  ? undefined
+                  : {
+                      y: [0, -5, 0, -3, 0],
+                      rotate: [0, 2, 0, -2, 0],
+                    }
+              }
+              transition={
+                disableAmbientMotion
+                  ? undefined
+                  : {
+                      duration: 5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }
+              }
             />
           </motion.div>
         )}
@@ -474,6 +486,8 @@ export default function TeaFamilySection({
   description = "Each tea is one of us. We come from the hills, carrying our own flavours and stories.",
   viewAllLink = "/shop/tea",
 }) {
+  const disableAmbientMotion = useDisableAmbientMotion();
+
   return (
     <section className="relative overflow-hidden bg-[#ECE6F4] px-4 py-10 text-[#40344D] sm:px-6 sm:py-14 lg:px-10 lg:py-16">
       <div className="relative mx-auto max-w-7xl">
@@ -530,16 +544,24 @@ export default function TeaFamilySection({
                 src={raani}
                 alt="Raani"
                 className="h-full w-full object-contain drop-shadow-[0_12px_15px_rgba(75,48,100,0.15)]"
-                animate={{
-                  y: [0, -9, 0, -5, 0],
-                  rotate: [0, 2, 0, -2, 0],
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 0.9,
-                }}
+                animate={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        y: [0, -9, 0, -5, 0],
+                        rotate: [0, 2, 0, -2, 0],
+                      }
+                }
+                transition={
+                  disableAmbientMotion
+                    ? undefined
+                    : {
+                        duration: 5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: 0.9,
+                      }
+                }
               />
 
               {/* Character name */}
