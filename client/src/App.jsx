@@ -160,8 +160,6 @@ function App() {
             </Route>
           </Routes>
         </Suspense>
-
-        <FloatingCartButton />
         <CartDrawer />
       </BrowserRouter>
     </>

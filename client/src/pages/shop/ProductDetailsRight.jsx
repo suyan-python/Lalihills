@@ -1,6 +1,23 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+const getContrastTextColor = (color) => {
+  const match = /^#?([0-9a-f]{6})$/i.exec(color || "");
+
+  if (!match) return "#FFFFFF";
+
+  const channels = match[1].match(/.{2}/g).map((value) => {
+    const channel = parseInt(value, 16) / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance =
+    0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+
+  return luminance > 0.22 ? "#241B2D" : "#FFFFFF";
+};
+
 const ProductDetailsRight = ({
   product,
   selectedSize,
@@ -30,6 +47,11 @@ const ProductDetailsRight = ({
   ];
 
   const isCoffee = product?.type === "beans";
+  const productColor = product?.color || product?.imageColor || "#795A9C";
+  const productColorText = getContrastTextColor(productColor);
+  const productTint = `color-mix(in srgb, ${productColor} 12%, #F6F2FB)`;
+  const productMidTint = `color-mix(in srgb, ${productColor} 50%, #FFFFFF)`;
+  const productBorderTint = `color-mix(in srgb, ${productColor} 35%, #D7C8E4)`;
 
   const subscriptionDiscount = product?.subscriptionDiscount ?? 0.1;
 
@@ -55,19 +77,48 @@ const ProductDetailsRight = ({
   const infoOptions = ["Taste", "Origin", "Ritual", "Order"];
 
   return (
-    <div className="relative flex h-fit w-[calc(100vw-2rem)] max-w-xl flex-col justify-between self-start overflow-hidden rounded-[2rem] border border-deepPurple/45 bg-[#F6F2FB] text-[#40344D] shadow-[0_20px_70px_rgba(64,52,77,0.10)] transition-colors duration-300 dark:border-[#51415F] dark:bg-[#241B2D] dark:text-[#F2EAF8] dark:shadow-[0_20px_70px_rgba(0,0,0,0.30)] my-8 sm:my-12 lg:my-28">
+    <div
+      className="relative my-8 flex h-fit w-[calc(100vw-2rem)] max-w-xl flex-col justify-between self-center overflow-hidden rounded-[2rem] border border-deepPurple/45 bg-[#F6F2FB] text-[#40344D] shadow-[0_20px_70px_rgba(64,52,77,0.10)] transition-colors duration-300 dark:border-[#51415F] dark:bg-[#241B2D] dark:text-[#F2EAF8] dark:shadow-[0_20px_70px_rgba(0,0,0,0.30)] sm:my-12 lg:my-0 lg:w-full"
+      style={
+        darkMode
+          ? undefined
+          : {
+              backgroundColor: productTint,
+              borderColor: productBorderTint,
+            }
+      }
+    >
       {/* TOP — INFORMATION */}
       <div className="z-10 min-h-0 min-h-[420px] shrink-0 overflow-y-auto sm:min-h-[500px] ">
         <div className="flex flex-col">
           {/* TOP NAV */}
-          <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#D7C8E4] px-6 py-5 transition-colors duration-300 dark:border-[#51415F] sm:px-8 lg:px-10">
+          <div
+            className="flex shrink-0 items-center justify-between gap-4 border-b border-[#D7C8E4] px-6 py-5 transition-colors duration-300 dark:border-[#51415F] sm:px-8 lg:px-10"
+            style={darkMode ? undefined : { borderColor: productBorderTint }}
+          >
             {/* INFO NAV */}
             <div className="min-w-0 flex-1">
-              <div className="relative grid w-full max-w-lg grid-cols-4 rounded-full border border-[#D7C8E4] bg-[#D7C8E4] p-1 transition-colors duration-300 dark:border-[#51415F] dark:bg-[#30243A] sm:max-w-3xl">
+              <div
+                className="relative grid w-full max-w-lg grid-cols-4 rounded-full border border-[#D7C8E4] bg-[#D7C8E4] p-1 transition-colors duration-300 dark:border-[#51415F] dark:bg-[#30243A] sm:max-w-3xl"
+                style={
+                  darkMode
+                    ? undefined
+                    : {
+                        backgroundColor: productMidTint,
+                        borderColor: productBorderTint,
+                      }
+                }
+              >
                 <motion.div
                   className="absolute inset-y-1 rounded-full bg-[#F8F4FB] shadow-[0_2px_8px_rgba(64,52,77,0.12)] transition-colors duration-300 dark:bg-[#493853]"
                   style={{
                     width: `calc((100% - 8px) / ${infoOptions.length})`,
+                    ...(darkMode
+                      ? {}
+                      : {
+                          backgroundColor: productColor,
+                          color: productColorText,
+                        }),
                   }}
                   animate={{
                     left: `calc(4px + ${infoOptions.indexOf(
@@ -94,6 +145,11 @@ const ProductDetailsRight = ({
                           ? "font-semibold text-[#40344D] dark:text-[#F2EAF8]"
                           : "cursor-pointer text-[#766A80] hover:text-[#40344D] dark:text-[#B9A9C7] dark:hover:text-[#F2EAF8]"
                       }`}
+                      style={
+                        active && !darkMode
+                          ? { color: productColorText }
+                          : undefined
+                      }
                     >
                       {item}
                     </button>
@@ -108,6 +164,14 @@ const ProductDetailsRight = ({
               onClick={onThemeToggle}
               aria-label="Toggle dark mode"
               className="flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#D7C8E4] bg-[#F8F4FB] px-3 text-[8px] font-bold uppercase tracking-[0.16em] text-[#40344D] transition-all duration-300 hover:border-[#987BB2] hover:bg-[#EEE6F4] dark:border-[#51415F] dark:bg-[#30243A] dark:text-[#F2EAF8] dark:hover:border-[#B99AD8] dark:hover:bg-[#493853] sm:px-4 sm:text-[9px]"
+              style={
+                darkMode
+                  ? undefined
+                  : {
+                      backgroundColor: productTint,
+                      borderColor: productBorderTint,
+                    }
+              }
             >
               {darkMode ? "Light" : "Dark"}
             </button>
@@ -118,13 +182,13 @@ const ProductDetailsRight = ({
             <AnimatePresence mode="wait">
               {activeInfo === "Taste" && (
                 <InfoPanel key="Taste" title="Taste">
-                  <h1 className="header max-w-lg text-3xl leading-8 text-[#40344D]">
+                  <h1 className="header max-w-lg text-3xl leading-8 text-[#40344D] dark:text-[#F2EAF8]">
                     {product.origin || product.name}{" "}
                     <span className="italic text-[#795A9C]">
                       {product.process || product.teaType || product.category}
                     </span>
                   </h1>
-                  <p className="mt-4 max-w-lg text-sm leading-7 text-[#766A80]">
+                  <p className="mt-4 max-w-lg text-sm leading-7 text-[#766A80] dark:text-[#C7BACF]">
                     {product.description}
                   </p>
                   {product.flavors?.length > 0 && (
@@ -133,7 +197,15 @@ const ProductDetailsRight = ({
                         {product.flavors.map((flavor) => (
                           <span
                             key={flavor}
-                            className="rounded-full font-semibold border border-ink/20 dark:border-lightWhite/30 px-3 py-2 text-[10px] tracking-[0.02em] text-ink/65 dark:text-lightWhite/70"
+                            className="rounded-full border border-[#D7C8E4] bg-white/50 px-3 py-2 text-[10px] font-semibold tracking-[0.02em] text-[#62566C] dark:border-[#51415F] dark:bg-white/5 dark:text-[#D8C8E4]"
+                            style={
+                              darkMode
+                                ? undefined
+                                : {
+                                    backgroundColor: `color-mix(in srgb, ${productColor} 12%, #FFFFFF)`,
+                                    borderColor: productBorderTint,
+                                  }
+                            }
                           >
                             {flavor}
                           </span>
@@ -166,22 +238,32 @@ const ProductDetailsRight = ({
                         <InfoValue
                           label="Altitude"
                           value={product.altitude}
-                          dark
+                          productColor={productColor}
+                          darkMode={darkMode}
                         />
                       )}
                       {product.process && (
-                        <InfoValue label="Process" value={product.process} />
+                        <InfoValue
+                          label="Process"
+                          value={product.process}
+                          productColor={productColor}
+                          darkMode={darkMode}
+                        />
                       )}
                       {product.info?.variety?.value && (
                         <InfoValue
                           label="Variety"
                           value={product.info.variety.value}
+                          productColor={productColor}
+                          darkMode={darkMode}
                         />
                       )}
                       {product.info?.harvest?.value && (
                         <InfoValue
                           label="Harvest"
                           value={product.info.harvest.value}
+                          productColor={productColor}
+                          darkMode={darkMode}
                         />
                       )}
                     </div>
@@ -192,7 +274,12 @@ const ProductDetailsRight = ({
               {activeInfo === "Ritual" && (
                 <InfoPanel key="Ritual" title="Ritual">
                   {product.ritual ? (
-                    <RitualPanel ritual={product.ritual} />
+                    <RitualPanel
+                      ritual={product.ritual}
+                      productColor={productColor}
+                      productColorText={productColorText}
+                      darkMode={darkMode}
+                    />
                   ) : (
                     <p className="text-sm font-light leading-7 text-ink/60 dark:text-lightWhite">
                       Ritual information coming soon.
@@ -219,6 +306,9 @@ const ProductDetailsRight = ({
                     setSelectedGrind={setSelectedGrind}
                     quantity={quantity}
                     setQuantity={setQuantity}
+                    productColor={productColor}
+                    productColorText={productColorText}
+                    darkMode={darkMode}
                   />
                 </InfoPanel>
               )}
@@ -227,7 +317,17 @@ const ProductDetailsRight = ({
         </div>
       </div>
       {/* FIXED PURCHASE BAR */}
-      <div className="shrink-0 border-t border-[#D7C8E4] bg-[#D7C8E4] px-6 py-5 text-[#40344D] transition-colors duration-300 dark:border-[#51415F] dark:bg-[#241B2D] dark:text-[#F2EAF8] sm:px-8 lg:px-9">
+      <div
+        className="shrink-0 border-t border-[#E6DDEC] bg-[#EEE8F4] px-6 py-5 text-[#40344D] transition-colors duration-300 dark:border-[#51415F] dark:bg-[#30243A] dark:text-[#F2EAF8] sm:px-8 lg:px-9"
+        style={
+          darkMode
+            ? undefined
+            : {
+                backgroundColor: productMidTint,
+                borderColor: productBorderTint,
+              }
+        }
+      >
         {" "}
         <div className="flex items-center justify-between gap-5">
           {/* PRODUCT SUMMARY */}
@@ -235,7 +335,7 @@ const ProductDetailsRight = ({
             <p className="header truncate text-base font-bold ">
               {product.name}
             </p>
-            <p className="truncate text-[12px]  text-[#766A80]">
+            <p className="truncate text-[12px] text-[#766A80] dark:text-[#B9A9C7]">
               {selectedGrind} · {selectedSize?.grams}g · Qty {quantity}
             </p>
           </div>
@@ -246,7 +346,7 @@ const ProductDetailsRight = ({
 
             {purchaseType === "subscribe" ? (
               <div className="flex items-baseline gap-2">
-                <span className="header text-lg font-bold text-[#40344D]">
+                <span className="header text-lg font-bold text-[#40344D] dark:text-[#F2EAF8]">
                   Rs. {discountedTotal.toLocaleString()}
                 </span>
 
@@ -263,7 +363,15 @@ const ProductDetailsRight = ({
             <button
               type="button"
               onClick={handleAddToCart}
-              className="rounded-full bg-[#40344D] px-5 py-3 text-[9px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:bg-[#795A9C] active:scale-[0.97] cursor-pointer"
+              className="cursor-pointer rounded-full bg-[#40344D] px-5 py-3 text-[9px] font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:bg-[#795A9C] hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#987BB2] focus-visible:ring-offset-2 active:scale-[0.97] dark:focus-visible:ring-offset-[#30243A]"
+              style={
+                darkMode
+                  ? undefined
+                  : {
+                      backgroundColor: productColor,
+                      color: productColorText,
+                    }
+              }
             >
               Add to bag
             </button>
@@ -281,7 +389,15 @@ const ProductDetailsRight = ({
               duration: 0.35,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="fixed left-1/2 top-24 z-[120] -translate-x-1/2 rounded-md bg-hill px-6 py-4 text-center text-[8px] uppercase tracking-[0.16em] text-lightCream shadow-2xl"
+            className="fixed left-1/2 top-24 z-[120] -translate-x-1/2 rounded-xl bg-[#40344D] px-6 py-4 text-center text-[9px] font-semibold uppercase tracking-[0.16em] text-[#F2EAF8] shadow-2xl"
+            style={
+              darkMode
+                ? undefined
+                : {
+                    backgroundColor: productColor,
+                    color: productColorText,
+                  }
+            }
           >
             Added to Cart
           </motion.div>
@@ -305,8 +421,18 @@ const InfoPanel = ({ title, children }) => (
   </motion.div>
 );
 
-const InfoValue = ({ label, value }) => (
-  <div className="rounded-2xl border border-ink/5 bg-raised px-4 py-4 transition-colors duration-300 hover:border-ink/10 hover:bg-lightWhite dark:border-lightCream/10 dark:bg-ink/20 dark:hover:border-lightCream/15 dark:hover:bg-ink/30 sm:px-5 sm:py-5">
+const InfoValue = ({ label, value, productColor, darkMode }) => (
+  <div
+    className="rounded-2xl border border-ink/5 bg-raised px-4 py-4 transition-colors duration-300 hover:border-ink/10 hover:bg-lightWhite dark:border-lightCream/10 dark:bg-ink/20 dark:hover:border-lightCream/15 dark:hover:bg-ink/30 sm:px-5 sm:py-5"
+    style={
+      darkMode
+        ? undefined
+        : {
+            backgroundColor: `color-mix(in srgb, ${productColor} 12%, #FFFFFF)`,
+            borderColor: `color-mix(in srgb, ${productColor} 35%, #D7C8E4)`,
+          }
+    }
+  >
     <span className="text-[7px] font-medium uppercase tracking-[0.28em] text-stone dark:text-lightCream/45">
       {label}
     </span>
@@ -317,21 +443,22 @@ const InfoValue = ({ label, value }) => (
   </div>
 );
 
-const PurchaseOption = ({ active, onClick, children }) => (
+const PurchaseOption = ({ active, onClick, activeStyle, children }) => (
   <button
     type="button"
     onClick={onClick}
-    className={`flex min-h-[42px] cursor-pointer items-center justify-center rounded-xl px-2 py-2 text-center transition-all duration-300 ${
+    className={`flex min-h-[42px] cursor-pointer items-center justify-center rounded-xl px-2 py-2 text-center transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#987BB2] focus-visible:ring-offset-1 dark:focus-visible:ring-offset-[#241B2D] ${
       active
         ? "bg-[#40344D] text-white shadow-sm shadow-[#40344D]/15 dark:bg-[#B99AD8] dark:text-[#241B2D] dark:shadow-black/20"
         : "text-[#766A80] hover:bg-[#EEE6F4] hover:text-[#40344D] dark:text-[#B9A9C7] dark:hover:bg-[#493853] dark:hover:text-[#F2EAF8]"
     }`}
+    style={active ? activeStyle : undefined}
   >
     {children}
   </button>
 );
 
-const RitualPanel = ({ ritual }) => {
+const RitualPanel = ({ ritual, productColor, productColorText, darkMode }) => {
   const isCoffee = ritual.type === "pour-over";
 
   return (
@@ -357,9 +484,19 @@ const RitualPanel = ({ ritual }) => {
       {/* TIMER */}
       <div className="">
         {isCoffee ? (
-          <CoffeeTimer ritual={ritual} />
+          <CoffeeTimer
+            ritual={ritual}
+            productColor={productColor}
+            productColorText={productColorText}
+            darkMode={darkMode}
+          />
         ) : (
-          <TeaTimer ritual={ritual} />
+          <TeaTimer
+            ritual={ritual}
+            productColor={productColor}
+            productColorText={productColorText}
+            darkMode={darkMode}
+          />
         )}
       </div>
     </div>
@@ -377,7 +514,7 @@ const RitualStat = ({ value, label }) => (
   </div>
 );
 
-const CoffeeTimer = ({ ritual }) => {
+const CoffeeTimer = ({ ritual, productColor, productColorText, darkMode }) => {
   const [elapsed, setElapsed] = useState(0);
   const [running, setRunning] = useState(false);
 
@@ -449,7 +586,7 @@ const CoffeeTimer = ({ ritual }) => {
             fill="none"
             stroke="currentColor"
             strokeWidth="7"
-            className="text-soil/30 dark:text-ivory/55"
+            className="text-[#D7C8E4]/80 dark:text-[#51415F]"
           />
 
           {/* PROGRESS */}
@@ -461,7 +598,8 @@ const CoffeeTimer = ({ ritual }) => {
             stroke="currentColor"
             strokeWidth="5"
             strokeLinecap="round"
-            className="text-red dark:text-deepRed transition-[stroke-dashoffset] duration-500"
+            className="text-[#795A9C] transition-[stroke-dashoffset] duration-500 dark:text-[#B99AD8]"
+            style={darkMode ? undefined : { color: productColor }}
             strokeDasharray={circumference}
             strokeDashoffset={circumference * (1 - progress)}
           />
@@ -491,7 +629,15 @@ const CoffeeTimer = ({ ritual }) => {
           <button
             type="button"
             onClick={handleStart}
-            className="min-w-[112px] rounded-full bg-red dark:bg-deepRed px-6 py-3 text-[8px] font-semibold uppercase tracking-[0.2em] text-lightCream transition-all duration-300 hover:bg-ink  active:scale-[0.97] cursor-pointer"
+            className="min-w-[112px] cursor-pointer rounded-full bg-[#40344D] px-6 py-3 text-[8px] font-semibold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#795A9C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#987BB2] focus-visible:ring-offset-2 dark:bg-[#B99AD8] dark:text-[#241B2D] dark:hover:bg-[#C9AFE2] dark:focus-visible:ring-offset-[#241B2D] active:scale-[0.97]"
+            style={
+              darkMode
+                ? undefined
+                : {
+                    backgroundColor: productColor,
+                    color: productColorText,
+                  }
+            }
           >
             {isComplete ? "Brew Again" : elapsed > 0 ? "Resume" : "Start Brew"}
           </button>
@@ -499,7 +645,15 @@ const CoffeeTimer = ({ ritual }) => {
           <button
             type="button"
             onClick={handlePause}
-            className="min-w-[112px] rounded-full bg-red dark:bg-deepRed px-6 py-3 text-[8px] font-semibold uppercase tracking-[0.2em] text-lightCream transition-all duration-300 hover:bg-ink active:scale-[0.97] cursor-pointer"
+            className="min-w-[112px] cursor-pointer rounded-full bg-[#40344D] px-6 py-3 text-[8px] font-semibold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-[#795A9C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#987BB2] focus-visible:ring-offset-2 dark:bg-[#B99AD8] dark:text-[#241B2D] dark:hover:bg-[#C9AFE2] dark:focus-visible:ring-offset-[#241B2D] active:scale-[0.97]"
+            style={
+              darkMode
+                ? undefined
+                : {
+                    backgroundColor: productColor,
+                    color: productColorText,
+                  }
+            }
           >
             Pause
           </button>
@@ -525,7 +679,7 @@ const CoffeeTimer = ({ ritual }) => {
   );
 };
 
-const TeaTimer = ({ ritual }) => {
+const TeaTimer = ({ ritual, productColor, productColorText, darkMode }) => {
   const [method, setMethod] = useState("western");
   const [steepIndex, setSteepIndex] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -598,7 +752,16 @@ const TeaTimer = ({ ritual }) => {
     <div className="mx-auto w-full max-w-md ">
       {/* METHOD */}
       <div className="flex flex-col items-center">
-        <div className="mt-2  justify-center items-center  rounded-full bg-ink/5 dark:bg-cream/15 p-1 w-fit ">
+        <div
+          className="mt-2 flex w-fit items-center justify-center rounded-full bg-ink/5 p-1 dark:bg-cream/15"
+          style={
+            darkMode
+              ? undefined
+              : {
+                  backgroundColor: `color-mix(in srgb, ${productColor} 12%, #FFFFFF)`,
+                }
+          }
+        >
           {[
             { id: "western", label: "Western" },
             { id: "gongfu", label: "Gongfu" },
@@ -612,9 +775,17 @@ const TeaTimer = ({ ritual }) => {
                 onClick={() => handleMethodChange(option.id)}
                 className={`rounded-full py-2.5 px-4 text-[12px] font-semibold  tracking-[0.02em] transition-all duration-300 ${
                   active
-                    ? "bg-lightWhite text-ink  shadow-sm"
+                    ? "bg-lightWhite text-ink shadow-sm dark:bg-[#B99AD8] dark:text-[#241B2D]"
                     : "text-ink/40 dark:text-lightWhite hover:text-ink cursor-pointer"
                 }`}
+                style={
+                  active && !darkMode
+                    ? {
+                        backgroundColor: productColor,
+                        color: productColorText,
+                      }
+                    : undefined
+                }
               >
                 {option.label}
               </button>
@@ -636,14 +807,30 @@ const TeaTimer = ({ ritual }) => {
                 onClick={() => handleSteepChange(index)}
                 className={`rounded-4xl border py-1.5 px-3 w-fit text-center  transition-all duration-300 ${
                   active
-                    ? " bg-red dark:bg-deepRed dark:border-deepRed text-lightCream"
-                    : "border-ink/10 dark:border-lightCream/25 text-ink dark:text-lightWhite hover:border-ink/25 cursor-pointer"
+                    ? "border-[#40344D] bg-[#40344D] text-white dark:border-[#B99AD8] dark:bg-[#B99AD8] dark:text-[#241B2D]"
+                    : "cursor-pointer border-[#D7C8E4] text-[#62566C] hover:border-[#987BB2] hover:bg-[#F6F2FB] dark:border-[#51415F] dark:text-[#C7BACF] dark:hover:border-[#987BB2] dark:hover:bg-[#30243A]"
                 }`}
+                style={
+                  active && !darkMode
+                    ? {
+                        backgroundColor: productColor,
+                        borderColor: productColor,
+                        color: productColorText,
+                      }
+                    : undefined
+                }
               >
                 <p
                   className={`text-[7px] uppercase tracking-[0.18em] font-bold ${
-                    active ? "text-lightCream/50" : "text-stone"
+                    active
+                      ? "text-lightCream/50 dark:text-[#241B2D]/65"
+                      : "text-stone dark:text-[#B9A9C7]"
                   }`}
+                  style={
+                    active && !darkMode
+                      ? { color: productColorText, opacity: 0.72 }
+                      : undefined
+                  }
                 >
                   {steep.number === 1
                     ? "1st"
@@ -670,7 +857,7 @@ const TeaTimer = ({ ritual }) => {
               fill="none"
               stroke="currentColor"
               strokeWidth="7"
-              className="text-soil/30 dark:text-ivory/55"
+              className="text-[#D7C8E4]/80 dark:text-[#51415F]"
             />
 
             <circle
@@ -681,7 +868,8 @@ const TeaTimer = ({ ritual }) => {
               stroke="currentColor"
               strokeWidth="5"
               strokeLinecap="round"
-              className="text-red dark:text-deepRed transition-[stroke-dashoffset] duration-500"
+              className="text-[#795A9C] transition-[stroke-dashoffset] duration-500 dark:text-[#B99AD8]"
+              style={darkMode ? undefined : { color: productColor }}
               strokeDasharray={2 * Math.PI * 82}
               strokeDashoffset={2 * Math.PI * 82 * (1 - progress)}
             />
@@ -727,7 +915,15 @@ const TeaTimer = ({ ritual }) => {
               setRunning(true);
             }
           }}
-          className="min-w-[112px] rounded-full bg-red dark:bg-deepRed px-6 py-3 text-[8px] font-semibold uppercase tracking-[0.18em] text-lightCream transition-all duration-300 hover:bg-hill active:scale-[0.97]"
+          className="min-w-[112px] cursor-pointer rounded-full bg-[#40344D] px-6 py-3 text-[8px] font-semibold uppercase tracking-[0.18em] text-white transition-all duration-300 hover:bg-[#795A9C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#987BB2] focus-visible:ring-offset-2 dark:bg-[#B99AD8] dark:text-[#241B2D] dark:hover:bg-[#C9AFE2] dark:focus-visible:ring-offset-[#241B2D] active:scale-[0.97]"
+          style={
+            darkMode
+              ? undefined
+              : {
+                  backgroundColor: productColor,
+                  color: productColorText,
+                }
+          }
         >
           {isComplete
             ? "Start Again"
@@ -766,6 +962,9 @@ const OrderPanel = ({
   setSelectedGrind,
   quantity,
   setQuantity,
+  productColor,
+  productColorText,
+  darkMode,
 }) => {
   return (
     <div className="w-full space-y-5 text-[#40344D] dark:text-[#F2EAF8]">
@@ -777,9 +976,27 @@ const OrderPanel = ({
             Purchase plan
           </p>
 
-          <div className="grid grid-cols-2 gap-1 rounded-2xl border border-[#D7C8E4] bg-white/65 p-1 dark:border-[#51415F] dark:bg-[#241B2D]/70">
+          <div
+            className="grid grid-cols-2 gap-1 rounded-2xl border border-[#D7C8E4] bg-white/65 p-1 dark:border-[#51415F] dark:bg-[#241B2D]/70"
+            style={
+              darkMode
+                ? undefined
+                : {
+                    backgroundColor: `color-mix(in srgb, ${productColor} 12%, #FFFFFF)`,
+                    borderColor: `color-mix(in srgb, ${productColor} 35%, #D7C8E4)`,
+                  }
+            }
+          >
             <PurchaseOption
               active={purchaseType === "one-time"}
+              activeStyle={
+                darkMode
+                  ? undefined
+                  : {
+                      backgroundColor: productColor,
+                      color: productColorText,
+                    }
+              }
               onClick={() => {
                 setPurchaseType("one-time");
                 setFrequencyOpen(false);
@@ -790,6 +1007,14 @@ const OrderPanel = ({
 
             <PurchaseOption
               active={purchaseType === "subscribe"}
+              activeStyle={
+                darkMode
+                  ? undefined
+                  : {
+                      backgroundColor: productColor,
+                      color: productColorText,
+                    }
+              }
               onClick={() => {
                 setPurchaseType("subscribe");
                 setFrequencyOpen(true);
@@ -797,7 +1022,18 @@ const OrderPanel = ({
             >
               <span className="flex flex-col items-center gap-0.5">
                 <span className="text-[10px] font-semibold">Subscribe</span>
-                <span className="text-[8px] font-bold tracking-wide text-[#795A9C] dark:text-[#C9AFE2]">
+                <span
+                  className={`text-[8px] font-bold tracking-wide text-[#795A9C] ${
+                    purchaseType === "subscribe"
+                      ? "dark:text-[#241B2D]"
+                      : "dark:text-[#C9AFE2]"
+                  }`}
+                  style={
+                    purchaseType === "subscribe" && !darkMode
+                      ? { color: productColorText, opacity: 0.72 }
+                      : undefined
+                  }
+                >
                   SAVE 10%
                 </span>
               </span>
@@ -813,6 +1049,14 @@ const OrderPanel = ({
                 exit={{ opacity: 0, y: 6, scale: 0.97 }}
                 transition={{ duration: 0.2 }}
                 className="absolute left-0 top-full z-50 mt-2 w-full min-w-[150px] rounded-2xl border border-[#D7C8E4] bg-[#F8F4FB] p-2 shadow-[0_12px_35px_rgba(64,52,77,0.16)] dark:border-[#51415F] dark:bg-[#382B43] dark:shadow-[0_12px_35px_rgba(0,0,0,0.35)]"
+                style={
+                  darkMode
+                    ? undefined
+                    : {
+                        backgroundColor: `color-mix(in srgb, ${productColor} 12%, #FFFFFF)`,
+                        borderColor: `color-mix(in srgb, ${productColor} 35%, #D7C8E4)`,
+                      }
+                }
               >
                 <p className="px-3 pb-2 pt-1 text-[8px] font-bold uppercase tracking-[0.18em] text-[#987BB2] dark:text-[#B99AD8]">
                   Delivery frequency
@@ -835,6 +1079,14 @@ const OrderPanel = ({
                             ? "bg-[#40344D] text-white dark:bg-[#B99AD8] dark:text-[#241B2D]"
                             : "text-[#766A80] hover:bg-[#EEE6F4] hover:text-[#40344D] dark:text-[#B9A9C7] dark:hover:bg-[#493853] dark:hover:text-[#F2EAF8]"
                         }`}
+                        style={
+                          active && !darkMode
+                            ? {
+                                backgroundColor: productColor,
+                                color: productColorText,
+                              }
+                            : undefined
+                        }
                       >
                         {option}
                         {active && (
@@ -887,6 +1139,15 @@ const OrderPanel = ({
                       ? "border-[#40344D] bg-[#40344D] text-white shadow-md shadow-[#40344D]/15 dark:border-[#B99AD8] dark:bg-[#B99AD8] dark:text-[#241B2D]"
                       : "border-[#D7C8E4] bg-white/60 text-[#766A80] hover:border-[#987BB2] hover:text-[#40344D] dark:border-[#51415F] dark:bg-[#382B43] dark:text-[#B9A9C7] dark:hover:border-[#987BB2] dark:hover:text-[#F2EAF8]"
                   }`}
+                  style={
+                    active && !darkMode
+                      ? {
+                          backgroundColor: productColor,
+                          borderColor: productColor,
+                          color: productColorText,
+                        }
+                      : undefined
+                  }
                 >
                   {size.grams}g
                 </button>
@@ -897,7 +1158,16 @@ const OrderPanel = ({
       </div>
 
       {/* DIVIDER */}
-      <div className="h-px bg-[#D7C8E4]/80 dark:bg-[#51415F]" />
+      <div
+        className="h-px bg-[#D7C8E4]/80 dark:bg-[#51415F]"
+        style={
+          darkMode
+            ? undefined
+            : {
+                backgroundColor: `color-mix(in srgb, ${productColor} 35%, #D7C8E4)`,
+              }
+        }
+      />
 
       {/* GRIND / FORM + QUANTITY */}
       <div className="grid grid-cols-2 gap-5 sm:gap-8">
@@ -922,6 +1192,15 @@ const OrderPanel = ({
                         ? "border-[#40344D] bg-[#40344D] text-white dark:border-[#B99AD8] dark:bg-[#B99AD8] dark:text-[#241B2D]"
                         : "border-[#D7C8E4] bg-white/60 text-[#766A80] hover:border-[#987BB2] hover:text-[#40344D] dark:border-[#51415F] dark:bg-[#382B43] dark:text-[#B9A9C7] dark:hover:border-[#987BB2] dark:hover:text-[#F2EAF8]"
                     }`}
+                    style={
+                      active && !darkMode
+                        ? {
+                            backgroundColor: productColor,
+                            borderColor: productColor,
+                            color: productColorText,
+                          }
+                        : undefined
+                    }
                   >
                     {option}
                   </button>
